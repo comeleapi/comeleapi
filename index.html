@@ -32,10 +32,10 @@
        incontra l'immagine LCP e il CSS all'inizio dello stream invece che dopo
        i dati strutturati, che non hanno alcun vincolo di ordine nel <head>. -->
   <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-sara-ginnastica-verticale.webp" media="(width <= 600px) and (orientation: portrait)" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-sara-ginnastica.webp" media="not all and (width <= 600px) and (orientation: portrait)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero/hero-sara-ginnastica.webp 1672w, assets/img/hero/hero-sara-ginnastica-2508.webp 2508w" imagesizes="(orientation: landscape) and (max-height: 550px) 100vw, max(100vw, clamp(960px, 153svh, 1387px))" media="not all and (width <= 600px) and (orientation: portrait)" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/mulish-variable-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-variable-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207-hero-ginnastica" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207-hero-finitura" />
 
   <script id="structuredData" type="application/ld+json">
 {
@@ -1187,8 +1187,8 @@
     <section class="hero">
       <div class="hero-frame">
         <picture>
-          <source media="(width <= 600px) and (orientation: portrait)" type="image/webp" srcset="assets/img/hero/hero-sara-ginnastica-verticale.webp" width="1080" height="1620" />
-          <img src="assets/img/hero/hero-sara-ginnastica.webp" alt="Sara Bordenga in verticale sulle parallele durante una gara di ginnastica artistica" width="1672" height="941" loading="eager" fetchpriority="high" />
+          <source media="(width <= 600px) and (orientation: portrait)" type="image/webp" srcset="assets/img/hero/hero-sara-ginnastica-verticale.webp" width="1365" height="2048" />
+          <img src="assets/img/hero/hero-sara-ginnastica.webp" srcset="assets/img/hero/hero-sara-ginnastica.webp 1672w, assets/img/hero/hero-sara-ginnastica-2508.webp 2508w" sizes="(orientation: landscape) and (max-height: 550px) 100vw, max(100vw, clamp(960px, 153svh, 1387px))" alt="Sara Bordenga in verticale sulle parallele durante una gara di ginnastica artistica" width="1672" height="941" loading="eager" fetchpriority="high" />
         </picture>
         <div class="hero-overlay">
           <h1 class="hero-title">«Vola come una farfalla,<br /> pungi come un’ape»</h1>

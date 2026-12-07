@@ -420,8 +420,8 @@ h1, h2, h3, h4 {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(28, 20, 23, .79), rgba(28, 20, 23, .52) 35%, transparent 64%),
-    linear-gradient(0deg, rgba(28, 20, 23, .55), transparent 46%);
+    radial-gradient(ellipse at 12% 88%, rgba(27, 19, 23, .7), rgba(27, 19, 23, .36) 43%, transparent 70%),
+    linear-gradient(0deg, rgba(27, 19, 23, .32), transparent 38%);
 }
 .hero-frame img {
   width: 100%;
@@ -1670,11 +1670,15 @@ a.community-box-cta:hover .faq-box-link::after {
   .booking-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap:2rem; }
 }
+@media (min-width: 1024px) and (orientation: landscape) {
+  .hero-overlay { left: clamp(var(--gutter), 6.5vw, 8rem); }
+}
+
 @media (width <= 600px) and (orientation: portrait) {
   .hero { min-height: clamp(480px, 76svh, 690px); }
   .hero-frame img { object-position: 65% center; }
   .hero-frame::after {
-    background: linear-gradient(0deg, rgba(28, 20, 23, .93), rgba(28, 20, 23, .64) 21%, transparent 49%);
+    background: linear-gradient(0deg, rgba(27, 19, 23, .89), rgba(27, 19, 23, .58) 19%, transparent 45%);
   }
   .hero-overlay {
     bottom: clamp(1.15rem, 3svh, 1.65rem);
