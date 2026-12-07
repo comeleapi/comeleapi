@@ -221,11 +221,11 @@ function identityNodes({ includeServiceCatalog = true, includeBookingChannel = t
     {
       "@id": `${SITE_URL}#primary-image`,
       "@type": "ImageObject",
-      url: `${SITE_URL}assets/img/hero/hero-massaggio-professionale-comeleapi.webp`,
-      contentUrl: `${SITE_URL}assets/img/hero/hero-massaggio-professionale-comeleapi.webp`,
-      width: 1376,
-      height: 768,
-      caption: "Trattamento professionale con oli da massaggio"
+      url: `${SITE_URL}assets/img/hero/hero-sara-ginnastica.webp`,
+      contentUrl: `${SITE_URL}assets/img/hero/hero-sara-ginnastica.webp`,
+      width: 1672,
+      height: 941,
+      caption: "Sara Bordenga in verticale sulle parallele durante una gara di ginnastica artistica"
     },
     {
       "@id": `${SITE_URL}#brand`,
@@ -561,7 +561,7 @@ export function buildLinksStructuredData(dateModified) {
         name: "comeleapi — Link utili",
         alternateName: "comeleapi — Useful links",
         url: `${SITE_URL}links/`,
-        description: "I link utili di comeleapi: guida agli oli, essenze e trattamenti.",
+        description: "Contatta Sara su WhatsApp e scopri i trattamenti, la guida agli oli essenziali e le essenze comeleapi.",
         inLanguage: "it-IT",
         dateModified,
         isPartOf: ref(`${SITE_URL}#website`),

@@ -76,6 +76,8 @@ const ADMIN_JS_FILES = ["assets/js/pwa.js", "assets/js/admin.js", "assets/js/log
 const ADMIN_SERVICE_WORKER = "sw.js";
 
 const PUBLIC_HERO_FILES = new Set([
+  "hero-sara-ginnastica.webp",
+  "hero-sara-ginnastica-verticale.webp",
   "hero-massaggio-professionale-comeleapi-mobile.webp",
   "hero-massaggio-professionale-comeleapi.webp",
   "hero-comeleapi-botanica.jpg",

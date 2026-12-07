@@ -31,11 +31,11 @@
   <!-- Hint di caricamento PRIMA del blocco JSON-LD (~37 KB): il preload scanner
        incontra l'immagine LCP e il CSS all'inizio dello stream invece che dopo
        i dati strutturati, che non hanno alcun vincolo di ordine nel <head>. -->
-  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-massaggio-professionale-comeleapi-mobile.webp?v=20260717-hero-professional-warm-mobile" media="(max-width: 600px)" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-massaggio-professionale-comeleapi.webp?v=20260717-hero-professional-warm" media="(min-width: 601px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-sara-ginnastica-verticale.webp" media="(width <= 600px) and (orientation: portrait)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-sara-ginnastica.webp" media="not all and (width <= 600px) and (orientation: portrait)" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/mulish-variable-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-variable-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20260722-fix-visual" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207-hero-ginnastica" />
 
   <script id="structuredData" type="application/ld+json">
 {
@@ -1187,14 +1187,12 @@
     <section class="hero">
       <div class="hero-frame">
         <picture>
-          <source media="(max-width: 600px)" type="image/webp" srcset="assets/img/hero/hero-massaggio-professionale-comeleapi-mobile.webp?v=20260717-hero-professional-warm-mobile" />
-          <!-- width/height = dimensioni reali del file desktop (1376×768). Il box è
-               riservato da .hero-frame (position:absolute; inset:0) e l'immagine è
-               width:100%/height:100%/object-fit:cover, quindi nessun impatto su CLS. -->
-          <img src="assets/img/hero/hero-massaggio-professionale-comeleapi.webp?v=20260717-hero-professional-warm" alt="Trattamento professionale con oli da massaggio in uno studio dai toni caldi" width="1376" height="768" loading="eager" fetchpriority="high" />
+          <source media="(width <= 600px) and (orientation: portrait)" type="image/webp" srcset="assets/img/hero/hero-sara-ginnastica-verticale.webp" width="1080" height="1620" />
+          <img src="assets/img/hero/hero-sara-ginnastica.webp" alt="Sara Bordenga in verticale sulle parallele durante una gara di ginnastica artistica" width="1672" height="941" loading="eager" fetchpriority="high" />
         </picture>
         <div class="hero-overlay">
-          <h1 class="hero-title">Vola verso il tuo benessere</h1>
+          <h1 class="hero-title">«Vola come una farfalla,<br /> pungi come un’ape»</h1>
+          <p class="hero-attribution">Muhammad Ali</p>
           <!-- Sottotitolo non visibile: resta nel DOM per screen reader, motori di ricerca e agenti AI. -->
           <p class="hero-subtitle sr-only">Massaggi e oli essenziali per il tuo benessere</p>
         </div>
@@ -1673,6 +1671,6 @@
   <script src="assets/js/analytics.js?v=20260722-analytics" defer></script>
   <script src="assets/js/config.js?v=20260722-fix-visual" defer></script>
   <script src="assets/js/data.js?v=20260722-fix-visual" defer></script>
-  <script src="assets/js/app.js?v=20260722-fix-visual" defer></script>
+  <script src="assets/js/app.js?v=20261207-hero-ginnastica" defer></script>
 </body>
 </html>

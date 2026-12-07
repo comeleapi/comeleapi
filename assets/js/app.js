@@ -202,11 +202,9 @@
     setButtonText(".nav-cta", "Message me on WhatsApp");
     setAttr(".nav-cta", "href", whatsAppUrl("Hi Sara, I would like to book a consultation."));
 
-    setAttr(".hero-frame img", "alt", "Professional shoulder and neck relaxation treatment");
-    const heroTitle = $(".hero-title");
-    if (heroTitle) {
-      heroTitle.textContent = "Buzz back to you";
-    }
+    setAttr(".hero-frame img", "alt", "Sara Bordenga doing a handstand on the uneven bars during a gymnastics competition");
+    setHtml(".hero-title", "“Float like a butterfly,<br> sting like a bee”");
+    setText(".hero-subtitle", "Massage and essential oils for your wellbeing");
 
     setText("#prodotti .eyebrow", "ESSENTIAL OILS");
     setText("#prodotti .section-title", "Pure essences, authentic wellbeing");

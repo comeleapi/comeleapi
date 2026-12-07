@@ -401,7 +401,7 @@ h1, h2, h3, h4 {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: clamp(540px, 86svh, 780px);
+  min-height: max(clamp(540px, 86svh, 780px), 42vw);
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -420,59 +420,38 @@ h1, h2, h3, h4 {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(31,23,24,.18), rgba(31,23,24,.02) 36%, rgba(31,23,24,.5)),
-    linear-gradient(90deg, rgba(31,23,24,.78), rgba(90,48,46,.42) 34%, rgba(31,23,24,.08) 66%),
-    linear-gradient(135deg, rgba(183,125,109,.34), transparent 46%);
+    linear-gradient(90deg, rgba(28, 20, 23, .79), rgba(28, 20, 23, .52) 35%, transparent 64%),
+    linear-gradient(0deg, rgba(28, 20, 23, .55), transparent 46%);
 }
 .hero-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 66% center;
 }
 .hero-overlay {
   position: absolute;
   z-index: 2;
   left: var(--gutter);
   right: var(--gutter);
-  bottom: clamp(3.3rem, 8.5vw, 6rem);
-  max-width: none;
+  bottom: clamp(2.5rem, 8svh, 6rem);
+  max-width: min(47vw, 42rem);
   color: #fffdfc;
-}
-.hero-overlay::before {
-  content: "";
-  display: block;
-  width: clamp(3.8rem, 9vw, 6.2rem);
-  height: 1px;
-  margin-bottom: clamp(.9rem, 2vw, 1.25rem);
-  background: rgba(254,238,239,.78);
-  box-shadow: 0 0 22px rgba(254,238,239,.42);
 }
 .hero-title {
-  max-width: none;
   margin: 0;
-  color: #fffdfc;
-  font-size: 4.75rem;
-  line-height: 1;
-  white-space: nowrap;
-  text-shadow: 0 14px 38px rgba(31,23,24,.5);
+  color: inherit;
+  font-size: clamp(2.1rem, 4.55vw, 4.6rem);
+  line-height: .99;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  text-shadow: 0 2px 20px rgba(28, 20, 23, .44);
 }
-.hero-title em {
-  position: relative;
-  display: inline-block;
-  color: #fff7f6;
-  font-style: italic;
-}
-.hero-title em::after {
-  content: "";
-  position: absolute;
-  left: -.05em;
-  right: -.05em;
-  bottom: .04em;
-  z-index: -1;
-  height: .18em;
-  border-radius: 999px;
-  background: rgba(183,125,109,.62);
+.hero-attribution {
+  margin: .85rem 0 0;
+  color: inherit;
+  font-size: clamp(.88rem, 1.25vw, 1.05rem);
+  font-weight: 700;
 }
 .hero-subtitle {
   margin: clamp(.55rem, 1.4vw, .9rem) 0 0;
@@ -492,9 +471,6 @@ h1, h2, h3, h4 {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-.hero-title.is-buzz-title {
-  max-width: none;
 }
 .buzz-word {
   position: relative;
@@ -1667,10 +1643,6 @@ a.community-box-cta:hover .faq-box-link::after {
     box-shadow: none;
   }
 
-  .hero-title {
-    max-width: none;
-    font-size: 3.2rem;
-  }
   .slogan-wrap h2 {
     white-space: normal;
   }
@@ -1698,6 +1670,25 @@ a.community-box-cta:hover .faq-box-link::after {
   .booking-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap:2rem; }
 }
+@media (width <= 600px) and (orientation: portrait) {
+  .hero { min-height: clamp(480px, 76svh, 690px); }
+  .hero-frame img { object-position: 65% center; }
+  .hero-frame::after {
+    background: linear-gradient(0deg, rgba(28, 20, 23, .93), rgba(28, 20, 23, .64) 21%, transparent 49%);
+  }
+  .hero-overlay {
+    bottom: clamp(1.15rem, 3svh, 1.65rem);
+    max-width: 22rem;
+  }
+  .hero-title { font-size: clamp(1.95rem, 7.8vw, 2.85rem); }
+  .hero-attribution { margin-top: .6rem; }
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .hero { min-height: max(375px, 51vw); }
+  .hero-frame img { object-position: 66% top; }
+}
+
 @media (max-width: 600px) {
   :root { --gutter: 1rem; }
   body { font-size: 1rem; }
@@ -1708,12 +1699,6 @@ a.community-box-cta:hover .faq-box-link::after {
   .brand { font-size: 1.22rem; gap: .55rem; }
   .brand-mark { width: 40px; height: 40px; border-radius: 14px; }
   .brand small { font-size: .55rem; letter-spacing: .22em; }
-  .hero { min-height: clamp(500px, 82svh, 620px); }
-  .hero-frame img { object-position: center center; }
-  .hero-overlay { bottom: clamp(2.4rem, 10vw, 3.6rem); }
-  .hero-overlay::before { margin-bottom: .8rem; }
-  .hero-title { font-size: 1.6rem; max-width: none; }
-  .hero-subtitle { font-size: .92rem; }
   .form-row { grid-template-columns: 1fr; }
   .cert-grid, .aroma-grid, .aroma-cards-grid { grid-template-columns: 1fr; }
   .about-text {

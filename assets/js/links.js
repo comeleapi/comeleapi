@@ -2,7 +2,6 @@
   "use strict";
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
-  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const trustedHtml = (value) => window.ComeLeApiTrustedHTML(value);
   const ITALIAN_TIMEZONES = new Set(["Europe/Rome", "Europe/San_Marino", "Europe/Vatican"]);
 
@@ -45,66 +44,53 @@
 
   document.documentElement.lang = "en";
   document.title = "comeleapi - Useful links";
-  setAttr('meta[name="description"]', "content", "Useful comeleapi links: essential oils guide, essences and treatments.");
+  setAttr('meta[name="description"]', "content", "Message Sara on WhatsApp and explore her treatments, essential oils guide and essences.");
   setAttr('meta[property="og:title"]', "content", "comeleapi - Useful links");
-  setAttr('meta[property="og:description"]', "content", "In harmony with nature: a project curated by Sara for your daily wellbeing.");
+  const intro = "As a former professional athlete, I bring my experience to working with your body.";
+  setAttr('meta[property="og:description"]', "content", intro);
+  setAttr('meta[name="twitter:description"]', "content", intro);
   setAttr(".logo-link", "aria-label", "Go to the official comeleapi website");
-  setHtml(".intro", "<span>In harmony with nature.</span><span>A project curated by Sara for your daily wellbeing.</span>");
+  setText(".intro", intro);
   setAttr(".links-list", "aria-label", "Main links");
 
-  const links = $$(".links-list .link-button");
-  const copy = [
-    {
-      strong: "<em>The Essential</em>",
-      small: "A concise guide to essential oils for your natural wellbeing",
-      href: "../assets/pdf/mini-guida-oli-comeleapi.pdf"
+  const copy = {
+    "#link-whatsapp": {
+      title: "Message me on WhatsApp",
+      href: whatsAppUrl("Hi Sara, I would like some information.")
     },
-
-    {
-      strong: "Visit the official website",
-      small: "Discover the comeleapi method and approach",
-      href: "../index.html?lang=en"
+    "#link-trattamenti": {
+      title: "Discover my treatments",
+      href: "../?lang=en#servizi"
     },
-    {
-      strong: "Choose your essences",
-      small: "Collections and aromatic paths",
-      href: "../index.html?lang=en#prodotti"
+    "#guida-oli": {
+      title: "<em>The Essential</em>",
+      description: "A concise guide to essential oils"
     },
-    {
-      strong: "Discover my treatments",
-      small: "Regenerate body and mind with a tailored massage",
-      href: "../index.html?lang=en#servizi"
+    "#link-sito": {
+      title: "Visit the official website",
+      description: "Discover the comeleapi method and approach",
+      href: "../?lang=en"
     },
-    {
-      strong: "Join the Community",
-      small: "Support for all your questions and tailored advice, the first place to discover promotions and news."
+    "#link-essenze": {
+      title: "Choose your essences",
+      href: "../?lang=en#prodotti"
     },
-    {
-      strong: "Message Sara on WhatsApp",
-      small: "For availability, details and costs",
-      href: whatsAppUrl("Hi Sara, I would like information about availability, details and costs.")
-    },
-    {
-      strong: "Follow Sara on Instagram",
-      small: "Tips, news and wellbeing moments",
-      href: "https://www.instagram.com/comeleapi/"
+    "#link-instagram": {
+      title: "Follow Sara on Instagram",
+      description: "Tips, news and wellbeing moments"
     }
-  ];
+  };
 
-  links.forEach((link, index) => {
-    const item = copy[index];
-    if (!item) return;
-    const strong = $("strong", link);
-    if (strong) strong.innerHTML = trustedHtml(item.strong);
-    setText("small", item.small, link);
-    if (link.tagName === "A") {
-      link.setAttribute("href", item.href);
-    }
-  });
+  for (const [selector, item] of Object.entries(copy)) {
+    const link = $(selector);
+    if (!link) continue;
+    setHtml("strong", item.title, link);
+    if (item.description) setText("small", item.description, link);
+    if (item.href) link.setAttribute("href", item.href);
+  }
 
   const downloadBtn = $(".download-action-btn");
   if (downloadBtn) {
-    downloadBtn.setAttribute("href", "../assets/pdf/mini-guida-oli-comeleapi.pdf");
     downloadBtn.setAttribute("aria-label", "Download PDF");
   }
 })();
