@@ -1,5 +1,16 @@
 [
   {
+    "id": "p-gym-rat",
+    "name": "Sport",
+    "shortDesc": "Energia, performance e risultati in un solo kit. Tutto ciò che serve per allenarti al massimo e recuperare al meglio.",
+    "benefits": "",
+    "price": "156,38 €",
+    "image": "foto-prodotti/sport-wellness-clean.webp",
+    "link": "https://www.youngliving.com/apps/enrollment/social-links/88d08118-3dfa-4d07-b492-fbe9bf144bf3",
+    "visible": true,
+    "order": 0
+  },
+  {
     "id": "p-collezione-essenziale",
     "name": "Collezione Essenziale",
     "shortDesc": "Starter kit con i 12 oli essenziali fondamentali, selezionati per te e adatti a coprire tutte le esigenze della vita quotidiana.",
@@ -8,7 +19,7 @@
     "image": "foto-prodotti/collezione-essenziale.webp",
     "link": "https://www.youngliving.com/apps/enrollment/social-links/f3f1cb39-39f4-4f4c-93a3-d869c197613d",
     "visible": true,
-    "order": 0
+    "order": 1
   },
   {
     "id": "p-baby-essentials",
@@ -19,7 +30,7 @@
     "image": "foto-prodotti/baby-essentials.webp",
     "link": "https://www.youngliving.com/apps/enrollment/social-links/ddab525d-a08a-4c2b-a7ed-c7e2c0522d33",
     "visible": true,
-    "order": 1
+    "order": 2
   },
   {
     "id": "p-sweet-home",
@@ -30,7 +41,7 @@
     "image": "foto-prodotti/sweet-home.webp",
     "link": "https://www.youngliving.com/apps/enrollment/social-links/91b5e23d-752e-440c-ba56-bf459688c4c1",
     "visible": true,
-    "order": 2
+    "order": 3
   },
   {
     "id": "p-dolce-notte",
@@ -40,17 +51,6 @@
     "price": "92,10 €",
     "image": "foto-prodotti/dolce-notte.webp",
     "link": "https://www.youngliving.com/apps/enrollment/social-links/82e13afb-0fa8-4efa-a0b8-2abad12ebd60",
-    "visible": true,
-    "order": 3
-  },
-  {
-    "id": "p-gym-rat",
-    "name": "Sport",
-    "shortDesc": "Energia, performance e risultati in un solo kit. Tutto ciò che serve per allenarti al massimo e recuperare al meglio.",
-    "benefits": "",
-    "price": "156,38 €",
-    "image": "foto-prodotti/sport-wellness-clean.webp",
-    "link": "https://www.youngliving.com/apps/enrollment/social-links/88d08118-3dfa-4d07-b492-fbe9bf144bf3",
     "visible": true,
     "order": 4
   },

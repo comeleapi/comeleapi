@@ -197,10 +197,10 @@
     setText('.nav a[href="#prodotti"]', "Oils");
     setText('.nav a[href="#servizi"]', "Treatments");
     setText('.nav a[href="/zone/"]', "Where");
-    setText('.nav a[href="#chi-sono"]', "The founder");
+    setText('.nav a[href="#chi-sono"]', "My story");
     setText('.nav a[href="/faq/"]', "Faq");
     setButtonText(".nav-cta", "Message me on WhatsApp");
-    setAttr(".nav-cta", "href", whatsAppUrl("Hi Sara, I would like to book a consultation."));
+    setAttr(".nav-cta", "href", whatsAppUrl("Hi Sara, I do (sport) and I have a problem with (area). I would like information about sports massage."));
 
     setAttr(".hero-frame img", "alt", "Sara Bordenga doing a handstand on the uneven bars during a gymnastics competition");
     setHtml(".hero-title", "“Float like a butterfly,<br> sting like a bee”");
@@ -222,8 +222,6 @@
     setText(".products-showcase__head h3", "Recommended collections");
     setText(".products-showcase__head p", "Young Living bundles and aromatic paths selected to support home, body and everyday rituals with simplicity.");
 
-    setText(".community-box-content h3", "Community");
-    setText(".community-box-content p", "Support for all your questions and tailored advice, the first place to discover promotions and news.");
 
     setText(".faq-box-cta h2", "FAQ");
 
@@ -249,7 +247,7 @@
     setButtonText(".slogan-actions .btn--instagram", "@comeleapi");
     setAttr(".slogan-actions .btn--instagram", "href", instagramUrl);
 
-    setText(".about-text .eyebrow", "THE FOUNDER");
+    setText(".about-text .eyebrow", "My story");
     setText(".about-text .section-title", "Sara Bordenga");
     setHtml(".about-quote", "<span>\"The body is a perfect machine.</span><span>If you listen to it and nourish it with love, it gives you wellbeing.</span><span>Balance is the key to health.\"</span>");
     setHtml(".about-story--intro", "<span>Sara has been a professional athlete from an early age.</span><span>Sport taught her a simple truth: the body never lies.</span>");
@@ -289,7 +287,7 @@
     if (footerCols[2]) setText("h5", "Legal", footerCols[2]);
     setText('.footer-col a[href="#prodotti"]', "Essential oils");
     setText('.footer-col a[href="#servizi"]', "Treatments");
-    setText('.footer-col a[href="#chi-sono"]', "The founder");
+    setText('.footer-col a[href="#chi-sono"]', "My story");
     setText('.footer-col a[href="/zone/"]', "Where");
     setText('.footer-col a[href="/faq/"]', "FAQ");
     setText('.footer-col a[href="/cookie-policy/"]', "Cookie policy");
@@ -300,7 +298,7 @@
     setText(".btn-webnovis", "WebNovis");
     setAllAttr('.social-link--instagram', "href", instagramUrl);
     setAllAttr('.social-link--instagram', "aria-label", "comeleapi on Instagram");
-    setAllAttr('.social-link--whatsapp', "href", whatsAppUrl("Hi Sara, I would like to book a consultation."));
+    setAllAttr('.social-link--whatsapp', "href", whatsAppUrl("Hi Sara, I do (sport) and I have a problem with (area). I would like information about sports massage."));
     setAllAttr('.social-link--whatsapp', "aria-label", "Contact Sara on WhatsApp");
   }
 

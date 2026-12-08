@@ -7,7 +7,7 @@
  * fatti dal gestionale; in caso di errore si ricade sul catalogo statico.
  */
 
-const PRODUCT_CATALOG_URL = "products.json?v=20260722-webp";
+const PRODUCT_CATALOG_URL = "products.json?v=20261208-sport-primo";
 
 function apiBase() {
   return String(window.COMELEAPI_API_BASE || "").trim().replace(/\/+$/, "");

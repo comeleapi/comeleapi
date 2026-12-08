@@ -56,7 +56,7 @@
   const copy = {
     "#link-whatsapp": {
       title: "Message me on WhatsApp",
-      href: whatsAppUrl("Hi Sara, I would like some information.")
+      href: whatsAppUrl("Hi Sara, I do (sport) and I have a problem with (area). I would like information about sports massage.")
     },
     "#link-trattamenti": {
       title: "Discover my treatments",

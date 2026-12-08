@@ -31,11 +31,11 @@
   <!-- Hint di caricamento PRIMA del blocco JSON-LD (~37 KB): il preload scanner
        incontra l'immagine LCP e il CSS all'inizio dello stream invece che dopo
        i dati strutturati, che non hanno alcun vincolo di ordine nel <head>. -->
-  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-sara-ginnastica-verticale.webp" media="(width <= 600px) and (orientation: portrait)" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero/hero-sara-ginnastica.webp 1672w, assets/img/hero/hero-sara-ginnastica-2508.webp 2508w" imagesizes="(orientation: landscape) and (max-height: 550px) 100vw, max(100vw, clamp(960px, 153svh, 1387px))" media="not all and (width <= 600px) and (orientation: portrait)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-sara-ginnastica-verticale.webp?v=20261207-hero-q92" media="(width <= 600px) and (orientation: portrait)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero/hero-sara-ginnastica.webp?v=20261207-hero-q92 1672w, assets/img/hero/hero-sara-ginnastica-2508.webp?v=20261207-hero-q92 2508w" imagesizes="(orientation: landscape) and (max-height: 550px) 100vw, max(100vw, clamp(960px, 153svh, 1387px))" media="not all and (width <= 600px) and (orientation: portrait)" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/mulish-variable-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-variable-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207-hero-finitura" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208-sfumatura-missione" />
 
   <script id="structuredData" type="application/ld+json">
 {
@@ -1166,12 +1166,12 @@
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Navigazione principale">
+        <a href="#chi-sono">La mia storia</a>
         <a href="#servizi">Trattamenti</a>
         <a href="#prodotti">Oli</a>
-        <a href="#chi-sono">The founder</a>
         <!-- HIDDEN-WHERE-NAV (settembre 2026, codice preservato): <a href="/zone/">Where</a> -->
         <a href="/faq/">Faq</a>
-        <a href="https://wa.me/393881639306?text=Ciao%20Sara,%20vorrei%20prenotare%20una%20consulenza." class="btn btn--primary btn--sm nav-cta" target="_blank" rel="noopener">
+        <a href="https://wa.me/393881639306?text=Ciao%20Sara%2C%20faccio%20(sport)%20e%20ho%20un%20problema%20a%20(zona).%20Vorrei%20informazioni%20sul%20massaggio%20sportivo." class="btn btn--primary btn--sm nav-cta" target="_blank" rel="noopener">
           Scrivimi su WhatsApp
           <img class="btn-icon" src="assets/img/icons/icon-whatsapp-custom.webp" width="18" height="18" alt="" loading="lazy" decoding="async" />
         </a>
@@ -1187,14 +1187,92 @@
     <section class="hero">
       <div class="hero-frame">
         <picture>
-          <source media="(width <= 600px) and (orientation: portrait)" type="image/webp" srcset="assets/img/hero/hero-sara-ginnastica-verticale.webp" width="1365" height="2048" />
-          <img src="assets/img/hero/hero-sara-ginnastica.webp" srcset="assets/img/hero/hero-sara-ginnastica.webp 1672w, assets/img/hero/hero-sara-ginnastica-2508.webp 2508w" sizes="(orientation: landscape) and (max-height: 550px) 100vw, max(100vw, clamp(960px, 153svh, 1387px))" alt="Sara Bordenga in verticale sulle parallele durante una gara di ginnastica artistica" width="1672" height="941" loading="eager" fetchpriority="high" />
+          <source media="(width <= 600px) and (orientation: portrait)" type="image/webp" srcset="assets/img/hero/hero-sara-ginnastica-verticale.webp?v=20261207-hero-q92" width="1365" height="2048" />
+          <img src="assets/img/hero/hero-sara-ginnastica.webp?v=20261207-hero-q92" srcset="assets/img/hero/hero-sara-ginnastica.webp?v=20261207-hero-q92 1672w, assets/img/hero/hero-sara-ginnastica-2508.webp?v=20261207-hero-q92 2508w" sizes="(orientation: landscape) and (max-height: 550px) 100vw, max(100vw, clamp(960px, 153svh, 1387px))" alt="Sara Bordenga in verticale sulle parallele durante una gara di ginnastica artistica" width="1672" height="941" loading="eager" fetchpriority="high" />
         </picture>
         <div class="hero-overlay">
           <h1 class="hero-title">«Vola come una farfalla,<br /> pungi come un’ape»</h1>
           <p class="hero-attribution">Muhammad Ali</p>
           <!-- Sottotitolo non visibile: resta nel DOM per screen reader, motori di ricerca e agenti AI. -->
           <p class="hero-subtitle sr-only">Massaggi e oli essenziali per il tuo benessere</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section slogan-section" aria-labelledby="slogan-title">
+      <div class="container">
+        <div class="slogan-wrap reveal">
+          <span class="slogan-kicker">La mia missione</span>
+          <h2 id="slogan-title">Ogni goccia è un gesto d'amore per te</h2>
+          <p>
+            <span>Come le api che raccolgono solo il meglio da ogni fiore,</span>
+            <span>così seleziono per voi oli essenziali puri e trattamenti naturali che riportano l'organismo al suo equilibrio originario.</span>
+            <span class="slogan-closing-line">&mdash; un aroma, una carezza, un respiro alla volta.</span>
+          </p>
+          <div class="slogan-actions">
+            <div class="slogan-signature">
+              <img src="assets/img/signatures/sara-bordenga-signature.webp" srcset="assets/img/signatures/sara-bordenga-signature-320.webp 320w, assets/img/signatures/sara-bordenga-signature.webp 480w" sizes="(max-width: 600px) 160px, 200px" width="480" height="160" alt="Firma di Sara Bordenga" loading="lazy" decoding="async" />
+            </div>
+            <a class="btn btn--primary btn--instagram" href="https://www.instagram.com/comeleapi/" target="_blank" rel="noopener">
+              @comeleapi
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about about--presentation" id="chi-sono">
+      <div class="container about-grid">
+        <div class="about-photo reveal client-hidden" aria-hidden="true" data-temporary-note="Foto secondaria nascosta: la cliente vuole una sola foto iniziale prima della presentazione.">
+          <img src="assets/img/hero/hero-massage-sara.jpg" alt="Trattamento professionale di Sara" loading="lazy" />
+          <span class="tag">
+            <img class="tag-icon" src="assets/img/icons/icon-seal.webp" width="18" height="18" alt="" loading="lazy" decoding="async" />
+            Massaggi &amp; Benessere olistico
+          </span>
+        </div>
+
+        <div class="about-text">
+          <span class="eyebrow reveal">La mia storia</span>
+          <h2 class="section-title reveal" data-delay="1">Sara Bordenga</h2>
+          <p class="about-quote about-copy-lines reveal" data-delay="1">
+            <span>"IL CORPO È UNA MACCHINA PERFETTA.</span>
+            <span>SE LO ASCOLTI E LO NUTRI CON AMORE, TI DONA BENESSERE.</span>
+            <span>L'EQUILIBRIO È LA CHIAVE DELLA SALUTE."</span>
+          </p>
+          <div class="about-story-deck" aria-label="La storia di Sara">
+            <p class="about-copy-lines about-story--intro reveal" data-delay="2">
+              <span>Sara è stata atleta professionista fin da piccola.</span>
+              <span>Lo sport le ha insegnato una verità semplice: il corpo non mente mai.</span>
+            </p>
+            <p class="about-copy-lines about-story--tools reveal" data-delay="2">
+              <span>Ascoltarlo, rispettarlo, nutrirlo con costanza: è l'unico vero segreto per stare bene.</span>
+              <span>Massaggi e oli essenziali sono strumenti naturali e puri, capaci di riportare l'organismo al suo equilibrio.</span>
+            </p>
+            <p class="about-copy-lines about-story--goal reveal" data-delay="2">
+              <span>Il suo obiettivo è aiutarti a ritrovare energia e vitalità.</span>
+              <span>Perché stare bene non è un lusso, ma un rituale quotidiano.</span>
+              <span>Il tuo corpo ti sta già parlando. Ascoltalo, non aspettare!</span>
+            </p>
+          </div>
+
+          <div class="about-mini-grid reveal" data-delay="2" aria-label="Formazione integrata">
+            <div class="about-mini-card">
+              <span><img class="generated-icon" src="assets/img/icons/icon-graduate.webp" alt="" loading="lazy" decoding="async" /></span>
+              <p><b>Diploma professionale</b></p>
+            </div>
+            <div class="about-mini-card">
+              <span><img class="generated-icon" src="assets/img/icons/icon-drop.webp" alt="" loading="lazy" decoding="async" /></span>
+              <p><b>Aromaterapia</b></p>
+            </div>
+            <div class="about-mini-card">
+              <span><img class="generated-icon" src="assets/img/icons/icon-shield.webp" alt="" loading="lazy" decoding="async" /></span>
+              <p><b>Igiene e sicurezza</b></p>
+            </div>
+            <div class="about-mini-card community-cta community-cta--disabled client-hidden" aria-disabled="true" aria-hidden="true" data-future-href="https://wa.me/393881639306?text=Ciao%20Sara,%20vorrei%20entrare%20nella%20Community%20comeleapi." data-temporary-note="Community nascosta temporaneamente su richiesta cliente.">
+              <span aria-hidden="true"><img class="generated-icon" src="assets/img/icons/icon-community.webp" alt="" loading="lazy" decoding="async" /></span>
+              <p class="community-cta__copy"><b>Community</b></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1283,7 +1361,24 @@
         <div class="products-showcase" id="vetrina">
           <div class="products-grid" id="productsGrid" aria-live="polite">
             <!-- products:start -->
-        <a class="product-card product-card--clickable reveal" data-product-id="p-collezione-essenziale" data-delay="0" href="https://www.youngliving.com/apps/enrollment/social-links/f3f1cb39-39f4-4f4c-93a3-d869c197613d" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Collezione Essenziale - 196,41 €">
+        <a class="product-card product-card--clickable reveal" data-product-id="p-gym-rat" data-delay="0" href="https://www.youngliving.com/apps/enrollment/social-links/88d08118-3dfa-4d07-b492-fbe9bf144bf3" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Sport - 156,38 €">
+          <div class="product-img">
+            <img class="product-photo" src="foto-prodotti/sport-wellness-clean.webp" alt="Sport" width="640" height="480" sizes="(max-width: 700px) 90vw, 320px" loading="lazy" decoding="async" />
+          </div>
+          <div class="product-body">
+            <div class="product-heading">
+              <span class="product-kit-icon" aria-hidden="true">
+                <img class="product-icon-img" src="assets/img/icons/products/sport-wellness.webp" srcset="assets/img/icons/products/sport-wellness-96.webp 96w, assets/img/icons/products/sport-wellness.webp 192w" sizes="54px" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              </span>
+              <div>
+                <h3>Sport</h3>
+                <p class="desc">Energia, performance e risultati in un solo kit. Tutto ciò che serve per allenarti al massimo e recuperare al meglio.</p>
+              </div>
+            </div>
+            <span class="product-price">156,38 €</span>
+          </div>
+        </a>
+        <a class="product-card product-card--clickable reveal" data-product-id="p-collezione-essenziale" data-delay="1" href="https://www.youngliving.com/apps/enrollment/social-links/f3f1cb39-39f4-4f4c-93a3-d869c197613d" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Collezione Essenziale - 196,41 €">
           <div class="product-img">
             <img class="product-photo" src="foto-prodotti/collezione-essenziale.webp" alt="Collezione Essenziale" width="640" height="480" sizes="(max-width: 700px) 90vw, 320px" loading="lazy" decoding="async" />
           </div>
@@ -1300,7 +1395,7 @@
             <span class="product-price">196,41 €</span>
           </div>
         </a>
-        <a class="product-card product-card--clickable reveal" data-product-id="p-baby-essentials" data-delay="1" href="https://www.youngliving.com/apps/enrollment/social-links/ddab525d-a08a-4c2b-a7ed-c7e2c0522d33" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Baby Essentials - 162,25 €">
+        <a class="product-card product-card--clickable reveal" data-product-id="p-baby-essentials" data-delay="2" href="https://www.youngliving.com/apps/enrollment/social-links/ddab525d-a08a-4c2b-a7ed-c7e2c0522d33" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Baby Essentials - 162,25 €">
           <div class="product-img">
             <img class="product-photo" src="foto-prodotti/baby-essentials.webp" alt="Baby Essentials" width="640" height="480" sizes="(max-width: 700px) 90vw, 320px" loading="lazy" decoding="async" />
           </div>
@@ -1317,7 +1412,7 @@
             <span class="product-price">162,25 €</span>
           </div>
         </a>
-        <a class="product-card product-card--clickable reveal" data-product-id="p-sweet-home" data-delay="2" href="https://www.youngliving.com/apps/enrollment/social-links/91b5e23d-752e-440c-ba56-bf459688c4c1" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Sweet Home - 178,11 €">
+        <a class="product-card product-card--clickable reveal" data-product-id="p-sweet-home" data-delay="0" href="https://www.youngliving.com/apps/enrollment/social-links/91b5e23d-752e-440c-ba56-bf459688c4c1" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Sweet Home - 178,11 €">
           <div class="product-img">
             <img class="product-photo" src="foto-prodotti/sweet-home.webp" alt="Sweet Home" width="640" height="480" sizes="(max-width: 700px) 90vw, 320px" loading="lazy" decoding="async" />
           </div>
@@ -1334,7 +1429,7 @@
             <span class="product-price">178,11 €</span>
           </div>
         </a>
-        <a class="product-card product-card--clickable reveal" data-product-id="p-dolce-notte" data-delay="0" href="https://www.youngliving.com/apps/enrollment/social-links/82e13afb-0fa8-4efa-a0b8-2abad12ebd60" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Dolce Notte - 92,10 €">
+        <a class="product-card product-card--clickable reveal" data-product-id="p-dolce-notte" data-delay="1" href="https://www.youngliving.com/apps/enrollment/social-links/82e13afb-0fa8-4efa-a0b8-2abad12ebd60" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Dolce Notte - 92,10 €">
           <div class="product-img">
             <img class="product-photo" src="foto-prodotti/dolce-notte.webp" alt="Dolce Notte" width="640" height="480" sizes="(max-width: 700px) 90vw, 320px" loading="lazy" decoding="async" />
           </div>
@@ -1349,23 +1444,6 @@
               </div>
             </div>
             <span class="product-price">92,10 €</span>
-          </div>
-        </a>
-        <a class="product-card product-card--clickable reveal" data-product-id="p-gym-rat" data-delay="1" href="https://www.youngliving.com/apps/enrollment/social-links/88d08118-3dfa-4d07-b492-fbe9bf144bf3" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Sport - 156,38 €">
-          <div class="product-img">
-            <img class="product-photo" src="foto-prodotti/sport-wellness-clean.webp" alt="Sport" width="640" height="480" sizes="(max-width: 700px) 90vw, 320px" loading="lazy" decoding="async" />
-          </div>
-          <div class="product-body">
-            <div class="product-heading">
-              <span class="product-kit-icon" aria-hidden="true">
-                <img class="product-icon-img" src="assets/img/icons/products/sport-wellness.webp" srcset="assets/img/icons/products/sport-wellness-96.webp 96w, assets/img/icons/products/sport-wellness.webp 192w" sizes="54px" alt="" width="40" height="40" loading="lazy" decoding="async" />
-              </span>
-              <div>
-                <h3>Sport</h3>
-                <p class="desc">Energia, performance e risultati in un solo kit. Tutto ciò che serve per allenarti al massimo e recuperare al meglio.</p>
-              </div>
-            </div>
-            <span class="product-price">156,38 €</span>
           </div>
         </a>
         <a class="product-card product-card--clickable reveal" data-product-id="p-per-lui" data-delay="2" href="https://www.youngliving.com/apps/enrollment/social-links/a5880fa9-bf5e-4e11-bcad-c39343baa1fa" target="_blank" rel="noopener nofollow" aria-label="Apri il link di acquisto per Per lui - 104,75 €">
@@ -1490,97 +1568,6 @@
 <!-- products:end -->
           </div>
         </div>
-
-        <!-- Sezione Community -->
-        <div class="community-section reveal" data-delay="1">
-          <div class="community-box-cta">
-            <div class="community-box-icon" aria-hidden="true">
-              <img src="assets/img/icons/icon-community.webp" alt="" loading="lazy" decoding="async" />
-            </div>
-            <div class="community-box-content">
-              <h3>Community</h3>
-              <p>Un supporto per ogni tuo dubbio e consigli su misura, il primo posto dove scoprire promozioni e novità.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section slogan-section" aria-labelledby="slogan-title">
-      <div class="container">
-        <div class="slogan-wrap reveal">
-          <span class="slogan-kicker">La mia missione</span>
-          <h2 id="slogan-title">Ogni goccia è un gesto d'amore per te</h2>
-          <p>
-            <span>Come le api che raccolgono solo il meglio da ogni fiore,</span>
-            <span>così seleziono per voi oli essenziali puri e trattamenti naturali che riportano l'organismo al suo equilibrio originario.</span>
-            <span class="slogan-closing-line">&mdash; un aroma, una carezza, un respiro alla volta.</span>
-          </p>
-          <div class="slogan-actions">
-            <div class="slogan-signature">
-              <img src="assets/img/signatures/sara-bordenga-signature.webp" srcset="assets/img/signatures/sara-bordenga-signature-320.webp 320w, assets/img/signatures/sara-bordenga-signature.webp 480w" sizes="(max-width: 600px) 160px, 200px" width="480" height="160" alt="Firma di Sara Bordenga" loading="lazy" decoding="async" />
-            </div>
-            <a class="btn btn--primary btn--instagram" href="https://www.instagram.com/comeleapi/" target="_blank" rel="noopener">
-              @comeleapi
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about about--presentation" id="chi-sono">
-      <div class="container about-grid">
-        <div class="about-photo reveal client-hidden" aria-hidden="true" data-temporary-note="Foto secondaria nascosta: la cliente vuole una sola foto iniziale prima della presentazione.">
-          <img src="assets/img/hero/hero-massage-sara.jpg" alt="Trattamento professionale di Sara" loading="lazy" />
-          <span class="tag">
-            <img class="tag-icon" src="assets/img/icons/icon-seal.webp" width="18" height="18" alt="" loading="lazy" decoding="async" />
-            Massaggi &amp; Benessere olistico
-          </span>
-        </div>
-
-        <div class="about-text">
-          <span class="eyebrow reveal">THE FOUNDER</span>
-          <h2 class="section-title reveal" data-delay="1">Sara Bordenga</h2>
-          <p class="about-quote about-copy-lines reveal" data-delay="1">
-            <span>"IL CORPO È UNA MACCHINA PERFETTA.</span>
-            <span>SE LO ASCOLTI E LO NUTRI CON AMORE, TI DONA BENESSERE.</span>
-            <span>L'EQUILIBRIO È LA CHIAVE DELLA SALUTE."</span>
-          </p>
-          <div class="about-story-deck" aria-label="La storia di Sara">
-            <p class="about-copy-lines about-story--intro reveal" data-delay="2">
-              <span>Sara è stata atleta professionista fin da piccola.</span>
-              <span>Lo sport le ha insegnato una verità semplice: il corpo non mente mai.</span>
-            </p>
-            <p class="about-copy-lines about-story--tools reveal" data-delay="2">
-              <span>Ascoltarlo, rispettarlo, nutrirlo con costanza: è l'unico vero segreto per stare bene.</span>
-              <span>Massaggi e oli essenziali sono strumenti naturali e puri, capaci di riportare l'organismo al suo equilibrio.</span>
-            </p>
-            <p class="about-copy-lines about-story--goal reveal" data-delay="2">
-              <span>Il suo obiettivo è aiutarti a ritrovare energia e vitalità.</span>
-              <span>Perché stare bene non è un lusso, ma un rituale quotidiano.</span>
-              <span>Il tuo corpo ti sta già parlando. Ascoltalo, non aspettare!</span>
-            </p>
-          </div>
-
-          <div class="about-mini-grid reveal" data-delay="2" aria-label="Formazione integrata">
-            <div class="about-mini-card">
-              <span><img class="generated-icon" src="assets/img/icons/icon-graduate.webp" alt="" loading="lazy" decoding="async" /></span>
-              <p><b>Diploma professionale</b></p>
-            </div>
-            <div class="about-mini-card">
-              <span><img class="generated-icon" src="assets/img/icons/icon-drop.webp" alt="" loading="lazy" decoding="async" /></span>
-              <p><b>Aromaterapia</b></p>
-            </div>
-            <div class="about-mini-card">
-              <span><img class="generated-icon" src="assets/img/icons/icon-shield.webp" alt="" loading="lazy" decoding="async" /></span>
-              <p><b>Igiene e sicurezza</b></p>
-            </div>
-            <div class="about-mini-card community-cta community-cta--disabled client-hidden" aria-disabled="true" aria-hidden="true" data-future-href="https://wa.me/393881639306?text=Ciao%20Sara,%20vorrei%20entrare%20nella%20Community%20comeleapi." data-temporary-note="Community nascosta temporaneamente su richiesta cliente.">
-              <span aria-hidden="true"><img class="generated-icon" src="assets/img/icons/icon-community.webp" alt="" loading="lazy" decoding="async" /></span>
-              <p class="community-cta__copy"><b>Community</b></p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1614,16 +1601,16 @@
         <div class="socials" aria-label="Social">
           <a class="social-link social-link--instagram" href="https://www.instagram.com/comeleapi/" target="_blank" rel="noopener" aria-label="Instagram comeleapi"><img src="assets/img/icons/social-instagram.webp" srcset="assets/img/icons/social-instagram-64.webp 64w, assets/img/icons/social-instagram.webp 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
           <a class="social-link social-link--facebook" href="https://www.facebook.com/profile.php?id=61591999618100&locale=it_IT" target="_blank" rel="noopener" aria-label="Facebook comeleapi"><img src="assets/img/icons/social-facebook.webp" srcset="assets/img/icons/social-facebook-64.webp 64w, assets/img/icons/social-facebook.webp 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
-          <a class="social-link social-link--whatsapp" href="https://wa.me/393881639306?text=Ciao%20Sara,%20vorrei%20prenotare%20una%20consulenza." target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/img/icons/social-whatsapp.webp" srcset="assets/img/icons/social-whatsapp-64.webp 64w, assets/img/icons/social-whatsapp.webp 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
+          <a class="social-link social-link--whatsapp" href="https://wa.me/393881639306?text=Ciao%20Sara%2C%20faccio%20(sport)%20e%20ho%20un%20problema%20a%20(zona).%20Vorrei%20informazioni%20sul%20massaggio%20sportivo." target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/img/icons/social-whatsapp.webp" srcset="assets/img/icons/social-whatsapp-64.webp 64w, assets/img/icons/social-whatsapp.webp 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
         </div>
       </div>
 
       <div class="footer-col">
         <p class="footer-col-title">Navigazione</p>
         <ul>
+          <li><a href="#chi-sono">La mia storia</a></li>
           <li><a href="#servizi">Trattamenti</a></li>
           <li><a href="#prodotti">Oli essenziali</a></li>
-          <li><a href="#chi-sono">The founder</a></li>
           <!-- HIDDEN-WHERE-FOOTER (settembre 2026, codice preservato): <li><a href="/zone/">Where</a></li> -->
           <li><a href="/faq/">FAQ</a></li>
         </ul>
@@ -1663,7 +1650,7 @@
   </div>
 
   <!-- Pulsante flottante di WhatsApp -->
-  <a href="https://wa.me/393881639306?text=Ciao%20Sara,%20vorrei%20informazioni%20su%20trattamenti,%20disponibilit%C3%A0%20e%20costi." class="whatsapp-float client-hidden" target="_blank" rel="noopener" aria-label="Contatta Sara su WhatsApp" aria-hidden="true" tabindex="-1" data-temporary-note="Pulsante flottante nascosto temporaneamente su richiesta cliente.">
+  <a href="https://wa.me/393881639306?text=Ciao%20Sara%2C%20faccio%20(sport)%20e%20ho%20un%20problema%20a%20(zona).%20Vorrei%20informazioni%20sul%20massaggio%20sportivo." class="whatsapp-float client-hidden" target="_blank" rel="noopener" aria-label="Contatta Sara su WhatsApp" aria-hidden="true" tabindex="-1" data-temporary-note="Pulsante flottante nascosto temporaneamente su richiesta cliente.">
     <img src="assets/img/icons/social-whatsapp.webp" srcset="assets/img/icons/social-whatsapp-64.webp 64w, assets/img/icons/social-whatsapp.webp 128w" sizes="64px" width="64" height="64" alt="WhatsApp" loading="lazy" decoding="async" />
   </a>
 

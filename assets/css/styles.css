@@ -46,6 +46,9 @@
   --ink-soft:     #5A4545;
   --line:         #E8D6D3;
   --white:        #FFFCFB;
+  /* Tono più profondo della banda "La mia missione": punto d'incontro con la hero. */
+  --mission-deep-rgb: 42 23 25;
+  --mission-deep: rgb(var(--mission-deep-rgb));
 
   /* Tipografia */
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -423,6 +426,35 @@ h1, h2, h3, h4 {
     radial-gradient(ellipse at 12% 88%, rgba(27, 19, 23, .7), rgba(27, 19, 23, .36) 43%, transparent 70%),
     linear-gradient(0deg, rgba(27, 19, 23, .32), transparent 38%);
 }
+/* Sfumatura verso la banda "La mia missione": la foto si scioglie nel tono più
+   profondo della banda, che riparte dallo stesso colore (vedi .slogan-section).
+   Curva ease-in-out a più stop: un gradiente lineare a due stop lascerebbe un
+   gradino visibile all'inizio e alla fine della dissolvenza. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: clamp(170px, 36%, 360px);
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(var(--mission-deep-rgb) / 0) 0%,
+    rgb(var(--mission-deep-rgb) / .013) 8.1%,
+    rgb(var(--mission-deep-rgb) / .049) 15.5%,
+    rgb(var(--mission-deep-rgb) / .104) 22.5%,
+    rgb(var(--mission-deep-rgb) / .175) 29%,
+    rgb(var(--mission-deep-rgb) / .259) 35.3%,
+    rgb(var(--mission-deep-rgb) / .352) 41.2%,
+    rgb(var(--mission-deep-rgb) / .45) 47.1%,
+    rgb(var(--mission-deep-rgb) / .55) 52.9%,
+    rgb(var(--mission-deep-rgb) / .648) 58.8%,
+    rgb(var(--mission-deep-rgb) / .741) 64.7%,
+    rgb(var(--mission-deep-rgb) / .825) 71%,
+    rgb(var(--mission-deep-rgb) / .896) 77.5%,
+    rgb(var(--mission-deep-rgb) / .951) 84.5%,
+    rgb(var(--mission-deep-rgb) / .987) 91.9%,
+    rgb(var(--mission-deep-rgb) / 1) 100%);
+}
 .hero-frame img {
   width: 100%;
   height: 100%;
@@ -681,9 +713,28 @@ h1, h2, h3, h4 {
   position: relative;
   overflow: hidden;
   padding-block: clamp(4.5rem, 10vw, 7rem);
+  /* Il primo strato riparte dal colore pieno con cui finisce la hero e si apre
+     con la stessa curva: il bordo superiore è uniforme e lo stacco sparisce. */
   background:
+    linear-gradient(180deg,
+      rgb(var(--mission-deep-rgb) / 1) 0%,
+      rgb(var(--mission-deep-rgb) / .987) 8.1%,
+      rgb(var(--mission-deep-rgb) / .951) 15.5%,
+      rgb(var(--mission-deep-rgb) / .896) 22.5%,
+      rgb(var(--mission-deep-rgb) / .825) 29%,
+      rgb(var(--mission-deep-rgb) / .741) 35.3%,
+      rgb(var(--mission-deep-rgb) / .648) 41.2%,
+      rgb(var(--mission-deep-rgb) / .55) 47.1%,
+      rgb(var(--mission-deep-rgb) / .45) 52.9%,
+      rgb(var(--mission-deep-rgb) / .352) 58.8%,
+      rgb(var(--mission-deep-rgb) / .259) 64.7%,
+      rgb(var(--mission-deep-rgb) / .175) 71%,
+      rgb(var(--mission-deep-rgb) / .104) 77.5%,
+      rgb(var(--mission-deep-rgb) / .049) 84.5%,
+      rgb(var(--mission-deep-rgb) / .013) 91.9%,
+      rgb(var(--mission-deep-rgb) / 0) 100%) top / 100% clamp(200px, 48%, 360px) no-repeat,
     linear-gradient(100deg, rgba(255,247,246,.08), transparent 32%),
-    linear-gradient(145deg, #2a1719, #5a2d2e 58%, #7d473e);
+    linear-gradient(145deg, var(--mission-deep), #5a2d2e 58%, #7d473e);
   color: #fffdfc;
 }
 .slogan-section::before,

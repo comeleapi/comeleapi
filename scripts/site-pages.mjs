@@ -54,6 +54,10 @@ const OG_IMAGE_WIDTH = 1376;
 const OG_IMAGE_HEIGHT = 768;
 const OG_IMAGE_ALT = "Trattamento professionale con oli da massaggio";
 
+// Messaggio precompilato dei pulsanti WhatsApp generici (menu, footer) e del
+// massaggio sportivo: chi scrive completa sport e zona del corpo.
+const WHATSAPP_MESSAGE = "Ciao Sara, faccio (sport) e ho un problema a (zona). Vorrei informazioni sul massaggio sportivo.";
+
 function whatsAppUrl(message) {
   return `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(message)}`;
 }
@@ -648,12 +652,12 @@ ${jsonLd(structuredData)}
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Navigazione principale">
+        <a href="/#chi-sono">La mia storia</a>
         <a href="/servizi/">Trattamenti</a>
         <a href="/#prodotti">Oli</a>
-        <a href="/#chi-sono">The founder</a>
         <!-- HIDDEN-WHERE-NAV (settembre 2026, codice preservato): <a href="/zone/">Where</a> -->
         <a href="/faq/">Faq</a>
-        <a href="${escapeHtml(whatsAppUrl("Ciao Sara, vorrei prenotare una consulenza."))}" class="btn btn--primary btn--sm nav-cta" target="_blank" rel="noopener">
+        <a href="${escapeHtml(whatsAppUrl(WHATSAPP_MESSAGE))}" class="btn btn--primary btn--sm nav-cta" target="_blank" rel="noopener">
           Scrivimi su WhatsApp
           <img class="btn-icon" src="${v("assets/img/icons/icon-whatsapp-custom.webp")}" width="18" height="18" alt="" loading="lazy" decoding="async" />
         </a>
@@ -681,16 +685,16 @@ ${content}
         <div class="socials" aria-label="Social">
           <a class="social-link social-link--instagram" href="https://www.instagram.com/comeleapi/" target="_blank" rel="noopener" aria-label="Instagram comeleapi"><img src="${v("assets/img/icons/social-instagram.webp")}" srcset="${v("assets/img/icons/social-instagram-64.webp")} 64w, ${v("assets/img/icons/social-instagram.webp")} 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
           <a class="social-link social-link--facebook" href="https://www.facebook.com/profile.php?id=61591999618100&amp;locale=it_IT" target="_blank" rel="noopener" aria-label="Facebook comeleapi"><img src="${v("assets/img/icons/social-facebook.webp")}" srcset="${v("assets/img/icons/social-facebook-64.webp")} 64w, ${v("assets/img/icons/social-facebook.webp")} 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
-          <a class="social-link social-link--whatsapp" href="${escapeHtml(whatsAppUrl("Ciao Sara, vorrei prenotare una consulenza."))}" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="${v("assets/img/icons/social-whatsapp.webp")}" srcset="${v("assets/img/icons/social-whatsapp-64.webp")} 64w, ${v("assets/img/icons/social-whatsapp.webp")} 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
+          <a class="social-link social-link--whatsapp" href="${escapeHtml(whatsAppUrl(WHATSAPP_MESSAGE))}" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="${v("assets/img/icons/social-whatsapp.webp")}" srcset="${v("assets/img/icons/social-whatsapp-64.webp")} 64w, ${v("assets/img/icons/social-whatsapp.webp")} 128w" sizes="22px" width="22" height="22" alt="" loading="lazy" decoding="async" /></a>
         </div>
       </div>
 
       <div class="footer-col">
         <p class="footer-col-title">Navigazione</p>
         <ul>
+          <li><a href="/#chi-sono">La mia storia</a></li>
           <li><a href="/servizi/">Trattamenti</a></li>
           <li><a href="/#prodotti">Oli essenziali</a></li>
-          <li><a href="/#chi-sono">The founder</a></li>
           <!-- HIDDEN-WHERE-FOOTER (settembre 2026, codice preservato): <li><a href="/zone/">Where</a></li> -->
           <li><a href="/faq/">FAQ</a></li>
         </ul>
@@ -1109,7 +1113,9 @@ ${extra.forWho.map((line) => `          <li>${escapeHtml(line)}</li>`).join("\n"
     ...(HIDE_ZONE_PAGES ? [] : [whereSectionHtml]),
     HOW_IT_WORKS_HTML,
     faqSectionHtml(visibleServiceFaqs, `Domande frequenti sul ${service.name.toLowerCase()}`),
-    ctaSectionHtml(`Ciao Sara, vorrei prenotare un ${service.name.toLowerCase()}.`)
+    ctaSectionHtml(service.slug === "massaggio-sportivo"
+      ? WHATSAPP_MESSAGE
+      : `Ciao Sara, vorrei prenotare un ${service.name.toLowerCase()}.`)
   ].join("\n\n");
 
   // Stesso @id e stessa url usati dal grafo della home (structured-data.mjs):

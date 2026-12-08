@@ -3,12 +3,15 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://comeleapi.it/</loc>
-    <lastmod>2026-12-07T11:46:45+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
     <image:image>
       <image:loc>https://comeleapi.it/assets/img/hero/hero-sara-ginnastica.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://comeleapi.it/assets/img/signatures/sara-bordenga-signature.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://comeleapi.it/foto-prodotti/sport-wellness-clean.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://comeleapi.it/foto-prodotti/collezione-essenziale.webp</image:loc>
@@ -21,9 +24,6 @@
     </image:image>
     <image:image>
       <image:loc>https://comeleapi.it/foto-prodotti/dolce-notte.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://comeleapi.it/foto-prodotti/sport-wellness-clean.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://comeleapi.it/foto-prodotti/per-lui.webp</image:loc>
@@ -49,43 +49,43 @@
   </url>
   <url>
     <loc>https://comeleapi.it/links/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/massaggio-sportivo/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/massaggio-decontratturante/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/massaggio-relax/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/massaggio-drenante/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/trattamento-mirato-30-minuti/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/kinesio-taping/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/servizi/massaggio-oli-essenziali/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/faq/</loc>
-    <lastmod>2026-12-07T11:40:36+01:00</lastmod>
+    <lastmod>2026-12-08T20:35:36+01:00</lastmod>
   </url>
   <url>
     <loc>https://comeleapi.it/assets/pdf/mini-guida-oli-comeleapi.pdf</loc>
