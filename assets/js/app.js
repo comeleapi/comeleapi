@@ -199,8 +199,9 @@
     setText('.nav a[href="/zone/"]', "Where");
     setText('.nav a[href="#chi-sono"]', "My story");
     setText('.nav a[href="/faq/"]', "Faq");
+    const sportsMassageContactUrl = whatsAppUrl("Hi Sara, I do (sport) and I have a problem with (area). I would like information about sports massage.");
     setButtonText(".nav-cta", "Message me on WhatsApp");
-    setAttr(".nav-cta", "href", whatsAppUrl("Hi Sara, I do (sport) and I have a problem with (area). I would like information about sports massage."));
+    setAttr(".nav-cta", "href", sportsMassageContactUrl);
 
     setAttr(".hero-frame img", "alt", "Sara Bordenga doing a handstand on the uneven bars during a gymnastics competition");
     setHtml(".hero-title", "“Float like a butterfly,<br> sting like a bee”");
@@ -242,17 +243,27 @@
     });
 
     setText(".slogan-kicker", "My mission");
-    setText("#slogan-title", "Every drop is an act of care for you");
-    setHtml(".slogan-wrap p", "<span>Like bees that gather only the best from every flower,</span><span>I select pure essential oils and natural treatments that bring the body back to its original balance.</span><span class=\"slogan-closing-line\">&mdash; One aroma, one caress, one breath at a time.</span>");
-    setButtonText(".slogan-actions .btn--instagram", "@comeleapi");
-    setAttr(".slogan-actions .btn--instagram", "href", instagramUrl);
+    setText("#slogan-title", "No one should feel alone in a body that hurts");
+    setHtml(".slogan-wrap p", `<span>Sometimes it takes very little: a word, a suggestion, a treatment.</span>
+      <span>As a former professional athlete, I take care of people who train, who keep going, who live...</span>
+      <span class="slogan-closing-line">- even when fear is louder than pain.</span>`);
+    setButtonText(".slogan-contact", "Message me on WhatsApp");
+    setAttr(".slogan-contact", "href", sportsMassageContactUrl);
 
     setText(".about-text .eyebrow", "My story");
     setText(".about-text .section-title", "Sara Bordenga");
-    setHtml(".about-quote", "<span>\"The body is a perfect machine.</span><span>If you listen to it and nourish it with love, it gives you wellbeing.</span><span>Balance is the key to health.\"</span>");
-    setHtml(".about-story--intro", "<span>Sara has been a professional athlete from an early age.</span><span>Sport taught her a simple truth: the body never lies.</span>");
-    setHtml(".about-story--tools", "<span>Listening to it, respecting it, nourishing it consistently: it is the only real secret to feeling well.</span><span>Massage and essential oils are natural and pure tools, capable of bringing the body back to its balance.</span>");
-    setHtml(".about-story--goal", "<span>Her goal is to help you restore energy and vitality.</span><span>Because feeling well is not a luxury, but a daily ritual.</span><span>Your body is already speaking to you. Listen to it, do not wait!</span>");
+    setText(".about-quote span", '"I STOPPED LISTENING TO MY BODY AND PAID THE PRICE. TODAY I TAKE CARE OF YOU TO HELP YOU AVOID MAKING THE SAME MISTAKE."');
+    setAttr(".about-story-deck", "aria-label", "Sara's story");
+    setHtml(".about-story--intro", `<span>I competed in artistic gymnastics for more than 15 years.</span>
+      <span>My body was my tool for work, and managing pain was part of everyday life.</span>`);
+    setHtml(".about-story--injury", `<span>When I stopped competing, I felt lost and looked for that adrenaline rush everywhere.</span>
+      <span>I stopped listening to my body and got injured.</span>`);
+    setHtml(".about-story--recovery", `<span>I never really treated that injury.</span>
+      <span>I had no regular therapist and no one I trusted to ask.</span>
+      <span>So I stopped for years.</span>
+      <span>It was fear that held me back, not pain.</span>
+      <span>I know what it feels like to push your body too hard and how your mind can stay stuck even after the muscle has healed. I've been through both.</span>`);
+    setText(".about-story--goal span", "That's why I'm a sports massage therapist today. I listen to what your body is telling you, work on the muscle and help you get moving again without fear.");
     const miniCards = ["Professional Diploma", "Aromatherapy", "Hygiene and safety"];
     $$(".about-mini-card p").forEach((el, index) => {
       if (miniCards[index]) el.innerHTML = trustedHtml(`<b>${miniCards[index]}</b>`);
