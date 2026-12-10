@@ -76,6 +76,9 @@ const ADMIN_JS_FILES = ["assets/js/pwa.js", "assets/js/admin.js", "assets/js/log
 const ADMIN_SERVICE_WORKER = "sw.js";
 
 const PUBLIC_HERO_FILES = new Set([
+  "hero-massaggio-studio.webp",
+  "hero-massaggio-studio-960.webp",
+  "hero-massaggio-studio-mobile.webp",
   "hero-sara-ginnastica.webp",
   "hero-sara-ginnastica-2508.webp",
   "hero-sara-ginnastica-verticale.webp",

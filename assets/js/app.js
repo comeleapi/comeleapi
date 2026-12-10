@@ -203,7 +203,7 @@
     setButtonText(".nav-cta", "Message me on WhatsApp");
     setAttr(".nav-cta", "href", sportsMassageContactUrl);
 
-    setAttr(".hero-frame img", "alt", "Sara Bordenga doing a handstand on the uneven bars during a gymnastics competition");
+    setAttr(".hero-frame img", "alt", "Back massage during a treatment in the studio");
     setHtml(".hero-title", "“Float like a butterfly,<br> sting like a bee”");
     setText(".hero-subtitle", "Massage and essential oils for your wellbeing");
 

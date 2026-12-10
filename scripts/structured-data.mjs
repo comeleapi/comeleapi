@@ -221,11 +221,11 @@ function identityNodes({ includeServiceCatalog = true, includeBookingChannel = t
     {
       "@id": `${SITE_URL}#primary-image`,
       "@type": "ImageObject",
-      url: `${SITE_URL}assets/img/hero/hero-sara-ginnastica.webp`,
-      contentUrl: `${SITE_URL}assets/img/hero/hero-sara-ginnastica.webp`,
-      width: 1672,
-      height: 941,
-      caption: "Sara Bordenga in verticale sulle parallele durante una gara di ginnastica artistica"
+      url: `${SITE_URL}assets/img/hero/hero-massaggio-studio.webp`,
+      contentUrl: `${SITE_URL}assets/img/hero/hero-massaggio-studio.webp`,
+      width: 1600,
+      height: 900,
+      caption: "Massaggio alla schiena durante un trattamento in studio"
     },
     {
       "@id": `${SITE_URL}#brand`,

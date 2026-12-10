@@ -404,7 +404,9 @@ h1, h2, h3, h4 {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: max(clamp(540px, 86svh, 780px), 42vw);
+  --hero-header-clearance: 4rem;
+  margin-top: var(--hero-header-clearance);
+  min-height: calc(max(clamp(540px, 86svh, 780px), 42vw) - var(--hero-header-clearance));
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -459,7 +461,7 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 66% center;
+  object-position: 66% 15%;
 }
 .hero-overlay {
   position: absolute;
@@ -1727,8 +1729,11 @@ a.community-box-cta:hover .faq-box-link::after {
 }
 
 @media (width <= 600px) and (orientation: portrait) {
-  .hero { min-height: clamp(480px, 76svh, 690px); }
-  .hero-frame img { object-position: 65% center; }
+  .hero {
+    --hero-header-clearance: 3rem;
+    min-height: calc(clamp(480px, 76svh, 690px) - var(--hero-header-clearance));
+  }
+  .hero-frame img { object-position: center top; }
   .hero-frame::after {
     background: linear-gradient(0deg, rgba(27, 19, 23, .89), rgba(27, 19, 23, .58) 19%, transparent 45%);
   }
@@ -1741,7 +1746,7 @@ a.community-box-cta:hover .faq-box-link::after {
 }
 
 @media (orientation: landscape) and (max-height: 550px) {
-  .hero { min-height: max(375px, 51vw); }
+  .hero { min-height: calc(max(375px, 51vw) - var(--hero-header-clearance)); }
   .hero-frame img { object-position: 66% top; }
 }
 
