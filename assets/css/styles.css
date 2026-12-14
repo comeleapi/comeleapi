@@ -549,6 +549,46 @@ h1, h2, h3, h4 {
 }
 
 /* ---------- About ---------- */
+.story-photo, .closing-photo {
+  display: block;
+  width: min(100%, 25rem);
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--r-lg);
+}
+.story-photo { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.closing-photo {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  width: min(100%, 42rem);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 36%;
+}
+.story-social { margin: 2rem auto; text-align: center; }
+.gym-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.gym-track img {
+  flex: 0 0 auto;
+  width: auto;
+  height: clamp(15rem, 34vw, 24rem);
+  max-width: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  scroll-snap-align: start;
+  border-radius: var(--r-lg);
+}
+.gym-track img:only-child { width: 100%; height: auto; }
+.gym-controls:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.about-text { min-width: 0; }
 .about { background: var(--cream-soft); }
 .about-grid {
   display:grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem,5vw,5rem); align-items:center;
@@ -582,7 +622,7 @@ h1, h2, h3, h4 {
 .about-story-deck p:first-child { margin-top: 0; }
 .about-mini-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .8rem;
   margin-top: 1.4rem;
 }
@@ -815,7 +855,7 @@ h1, h2, h3, h4 {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: .3rem;
+  gap: 1.65rem;
   width: min(100%, 33rem);
   margin: .55rem auto 0;
 }

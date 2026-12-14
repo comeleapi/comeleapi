@@ -235,7 +235,6 @@
       "Relaxing massage",
       "Drainage massage",
       "Targeted 30-minute treatment",
-      "Kinesio taping",
       "Massage with essential oils"
     ];
     $$("#servizi .service-card h3").forEach((el, index) => {
@@ -264,7 +263,15 @@
       <span>It was fear that held me back, not pain.</span>
       <span>I know what it feels like to push your body too hard and how your mind can stay stuck even after the muscle has healed. I've been through both.</span>`);
     setText(".about-story--goal span", "That's why I'm a sports massage therapist today. I listen to what your body is telling you, work on the muscle and help you get moving again without fear.");
-    const miniCards = ["Professional Diploma", "Aromatherapy", "Hygiene and safety"];
+    setText(".story-social span", "Follow me on Instagram");
+    setAttr(".about-mini-grid", "aria-label", "Background and skills");
+    setAttr(".story-photo", "alt", "Sara Bordenga giving a back massage");
+    setAttr(".closing-photo", "alt", "Hands working on a client’s back during a massage");
+    setAttr(".gym-gallery", "aria-label", "Sara in artistic gymnastics");
+    setAttr(".gym-track img", "alt", "Sara Bordenga performing a handstand on the uneven bars in competition");
+    setAttr(".gym-controls button:first-child", "aria-label", "Previous photo");
+    setAttr(".gym-controls button:last-child", "aria-label", "Next photo");
+    const miniCards = ["Competitive gymnastics", "Professional Diploma", "Kinesio taping", "Aromatherapy"];
     $$(".about-mini-card p").forEach((el, index) => {
       if (miniCards[index]) el.innerHTML = trustedHtml(`<b>${miniCards[index]}</b>`);
     });
@@ -551,6 +558,27 @@
     mobileCarouselStates.set(track, state);
     refresh();
     return state;
+  }
+
+  const gymTrack = $("#gymTrack");
+  if (gymTrack && gymTrack.children.length > 1) {
+    const controls = $(".gym-controls");
+    const [previous, next] = controls.querySelectorAll("button");
+    function refreshGallery() {
+      const end = gymTrack.scrollWidth - gymTrack.clientWidth;
+      controls.hidden = end <= 1;
+      previous.disabled = gymTrack.scrollLeft <= 1;
+      next.disabled = gymTrack.scrollLeft >= end - 1;
+    }
+    function moveGallery(direction) {
+      const step = gymTrack.firstElementChild.offsetWidth + parseFloat(getComputedStyle(gymTrack).columnGap);
+      gymTrack.scrollBy({ left: direction * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+    previous.addEventListener("click", () => moveGallery(-1));
+    next.addEventListener("click", () => moveGallery(1));
+    gymTrack.addEventListener("scroll", refreshGallery, { passive: true });
+    new ResizeObserver(refreshGallery).observe(gymTrack);
+    refreshGallery();
   }
 
   setupMobileCarousel($("#servizi .services-grid"), {

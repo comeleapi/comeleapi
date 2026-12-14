@@ -288,7 +288,9 @@ function identityNodes({ includeServiceCatalog = true, includeBookingChannel = t
       name: "Sara Bordenga",
       url: `${SITE_URL}#chi-sono`,
       jobTitle: "Massaggiatrice sportiva",
-      description: "Fondatrice di comeleapi, massaggiatrice sportiva e rivenditrice indipendente di prodotti Young Living.",
+      image: SITE_URL + "assets/img/hero/sara-massaggio.webp",
+      sameAs: ["https://www.instagram.com/comeleapi/"],
+      description: "Sara Bordenga ha praticato ginnastica artistica agonistica per più di 15 anni. È massaggiatrice sportiva, fondatrice di comeleapi e rivenditrice indipendente di prodotti Young Living.",
       email: "sara.bordenga@gmail.com",
       telephone: "+393881639306",
       worksFor: ref(ORGANIZATION_ID),
@@ -297,15 +299,11 @@ function identityNodes({ includeServiceCatalog = true, includeBookingChannel = t
         { "@type": "Occupation", name: "Rivenditrice indipendente di prodotti Young Living" }
       ],
       knowsLanguage: ["it", "en", "es"],
-      // Solo competenze con riscontro visibile in pagina: i sette trattamenti
-      // nelle card di /#servizi e le tre voci di formazione mostrate in
-      // "THE FOUNDER" (Diploma professionale, Aromaterapia, Igiene e sicurezza).
-      // Nessun titolo o certificazione specifica: quelli restano non pubblicati.
       knowsAbout: [
         ...SERVICE_DEFINITIONS.map((service) => service.name),
         "Aromaterapia",
         "Oli essenziali Young Living",
-        "Igiene e sicurezza nei trattamenti a domicilio"
+        "Ginnastica artistica agonistica"
       ]
     },
     ...(includeYoungLivingBrand ? [{
@@ -361,16 +359,18 @@ function linksIdentityNodes() {
  * frammento /#servizi della home): un solo @id e una sola URL per trattamento,
  * così motori e agenti AI riconciliano una entità sola invece di due.
  */
+const HOME_SERVICES = SERVICE_DEFINITIONS.filter(service => service.slug !== "kinesio-taping");
+
 export function serviceNodes() {
   const catalog = {
     "@id": SERVICES_ID,
     "@type": "OfferCatalog",
     name: "Listino dei trattamenti a domicilio comeleapi",
     url: `${SITE_URL}servizi/`,
-    numberOfItems: SERVICE_DEFINITIONS.length,
-    itemListElement: SERVICE_DEFINITIONS.map((service) => ref(serviceOfferId(service.slug)))
+    numberOfItems: HOME_SERVICES.length,
+    itemListElement: HOME_SERVICES.map((service) => ref(serviceOfferId(service.slug)))
   };
-  const services = SERVICE_DEFINITIONS.map((service) => ({
+  const services = HOME_SERVICES.map((service) => ({
     "@id": serviceId(service.slug),
     "@type": "Service",
     name: service.name,
@@ -384,7 +384,7 @@ export function serviceNodes() {
     availableChannel: ref(BOOKING_CHANNEL_ID),
     offers: ref(serviceOfferId(service.slug))
   }));
-  const offers = SERVICE_DEFINITIONS.map((service) => ({
+  const offers = HOME_SERVICES.map((service) => ({
     "@id": serviceOfferId(service.slug),
     "@type": "Offer",
     price: service.price,
@@ -517,7 +517,7 @@ export function buildHomeStructuredData(products, dateModified) {
         name: "comeleapi — Massaggi, benessere e oli essenziali",
         alternateName: "comeleapi — Massage, wellbeing & essential oils",
         url: SITE_URL,
-        description: "Massaggi sportivo, decontratturante, relax e drenante con Sara Bordenga: oli essenziali Young Living e consulenze su misura.",
+        description: "Sara Bordenga, ex ginnasta agonista e massaggiatrice sportiva. Scopri la sua storia, i trattamenti, il kinesiotaping e gli oli essenziali di comeleapi.",
         inLanguage: "it-IT",
         // Risolta sull'hash del contenuto in scripts/content-freshness.mjs:
         // stessa data dichiarata in <lastmod> nella sitemap.
@@ -529,7 +529,7 @@ export function buildHomeStructuredData(products, dateModified) {
         about: [
           ref(ORGANIZATION_ID),
           ref(PERSON_ID),
-          ...SERVICE_DEFINITIONS.map((service) => ref(`${SITE_URL}#service-${service.slug}`)),
+          ...HOME_SERVICES.map((service) => ref(`${SITE_URL}#service-${service.slug}`)),
           ref(PRODUCTS_ID)
         ],
         hasPart: [ref(`${PDF_URL}#document`)]

@@ -91,7 +91,7 @@ assert(nodesByType("Organization").length === 2, "JSON-LD: attese Organization c
 // comeleapi non ha sede aperta al pubblico: il tipo non deve tornare.
 assert(nodesByType("LocalBusiness").length === 0, "JSON-LD: LocalBusiness richiede address, non usarlo");
 assert(nodesByType("Person").length === 1, "JSON-LD: Person mancante o duplicata");
-assert(nodesByType("Service").length === 7, "JSON-LD: attesi 7 Service");
+assert(nodesByType("Service").length === 6, "JSON-LD: attesi 6 Service");
 assert(nodesByType("OfferCatalog").length === 1, "JSON-LD: OfferCatalog mancante");
 assert(nodesByType("ItemList").length === 1, "JSON-LD: ItemList prodotti mancante");
 assert(nodesByType("Product").length === products.length, "JSON-LD: numero Product non coerente");
@@ -152,7 +152,7 @@ assert(
   "JSON-LD: nomi Service non allineati alle card"
 );
 
-// Tutti e sette i trattamenti espongono un prezzo visibile in pagina
+// I sei trattamenti della home espongono un prezzo visibile in pagina
 // (card home, pagine /servizi/*, FAQ): ognuno deve avere l'Offer corrispondente,
 // così il listino è leggibile anche dai motori e dagli agenti AI.
 const expectedServiceOffers = new Map([
@@ -161,7 +161,6 @@ const expectedServiceOffers = new Map([
   ["Massaggio rilassante", "80.00"],
   ["Massaggio drenante", "80.00"],
   ["Trattamento Mirato 30 minuti", "50.00"],
-  ["Kinesio taping", "10.00"],
   ["Massaggio con oli essenziali", "120.00"]
 ]);
 const serviceCatalog = nodesByType("OfferCatalog")[0];
@@ -252,19 +251,18 @@ assert(!serializedHomeSchema.includes("Riflessologia Plantare 2020"), "JSON-LD: 
 assert(!serializedHomeSchema.includes("HACCP e Sicurezza 2024"), "JSON-LD: vecchia qualifica 2024 presente");
 assert(!serializedHomeSchema.includes('"hasCredential"'), "JSON-LD: hasCredential non visibile presente");
 // knowsAbout è ammesso solo per competenze con riscontro visibile in pagina:
-// i sette trattamenti nelle card di /#servizi e le tre voci di formazione
-// mostrate nel blocco "THE FOUNDER". Qualsiasi altra voce è un claim non verificato.
 const allowedKnowsAbout = new Set([
   ...services.map((service) => service.name),
   "Aromaterapia",
   "Oli essenziali Young Living",
-  "Igiene e sicurezza nei trattamenti a domicilio"
+  "Kinesio taping",
+  "Ginnastica artistica agonistica"
 ]);
 const person = byId.get(`${SITE_URL}#sara-bordenga`);
 for (const topic of person.knowsAbout || []) {
   assert(allowedKnowsAbout.has(topic), `JSON-LD: competenza senza riscontro visibile: ${topic}`);
 }
-for (const label of ["Diploma professionale", "Aromaterapia", "Igiene e sicurezza"]) {
+for (const label of ["Carriera agonistica", "Diploma professionale", "Kinesiotaping", "Aromaterapia"]) {
   assert(homeHtml.includes(label), `index.html: formazione dichiarata ma non visibile: ${label}`);
 }
 assert(!serializedHomeSchema.includes("Massaggio sportivo di 2° livello"), "JSON-LD: dettaglio credenziale non visibile presente");
@@ -360,4 +358,4 @@ assert(
   "JSON-LD faq: FAQPage duplicata"
 );
 
-console.log(`Check dati strutturati completato: 7 servizi e ${products.length} prodotti verificati senza dati privati.`);
+console.log(`Check dati strutturati completato: 6 servizi e ${products.length} prodotti verificati senza dati privati.`);
