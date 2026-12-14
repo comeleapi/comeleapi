@@ -76,14 +76,13 @@ const ADMIN_JS_FILES = ["assets/js/pwa.js", "assets/js/admin.js", "assets/js/log
 const ADMIN_SERVICE_WORKER = "sw.js";
 
 const PUBLIC_HERO_FILES = new Set([
-  "sara-massaggio.webp",
-  "massaggio-schiena.webp",
-  "hero-massaggio-studio.webp",
-  "hero-massaggio-studio-960.webp",
-  "hero-massaggio-studio-mobile.webp",
-  "hero-sara-ginnastica.webp",
-  "hero-sara-ginnastica-2508.webp",
-  "hero-sara-ginnastica-verticale.webp",
+  "sara-studio.webp",
+  "sara-mani.webp",
+  "sara-gara.webp",
+  "sara-saluto.webp",
+  "sara-parallele.webp",
+  "sara-volo.webp",
+  "sara-medaglia.webp",
   "hero-massaggio-professionale-comeleapi-mobile.webp",
   "hero-massaggio-professionale-comeleapi.webp",
   "hero-comeleapi-botanica.jpg",

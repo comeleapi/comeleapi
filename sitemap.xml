@@ -3,18 +3,27 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://comeleapi.it/</loc>
-    <lastmod>2026-12-14T11:45:02+01:00</lastmod>
+    <lastmod>2026-12-14T13:34:01+01:00</lastmod>
     <image:image>
-      <image:loc>https://comeleapi.it/assets/img/hero/hero-massaggio-studio.webp</image:loc>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-studio.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://comeleapi.it/assets/img/hero/sara-massaggio.webp</image:loc>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-mani.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://comeleapi.it/assets/img/hero/hero-sara-ginnastica.webp</image:loc>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-gara.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://comeleapi.it/assets/img/hero/massaggio-schiena.webp</image:loc>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-saluto.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-parallele.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-volo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-medaglia.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://comeleapi.it/assets/img/signatures/sara-bordenga-signature.webp</image:loc>

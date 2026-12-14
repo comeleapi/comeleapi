@@ -203,7 +203,7 @@
     setButtonText(".nav-cta", "Message me on WhatsApp");
     setAttr(".nav-cta", "href", sportsMassageContactUrl);
 
-    setAttr(".hero-frame img", "alt", "Back massage during a treatment in the studio");
+    setAttr(".hero-frame img", "alt", "Sara Bordenga giving a back massage");
     setHtml(".hero-title", "“Float like a butterfly,<br> sting like a bee”");
     setText(".hero-subtitle", "Massage and essential oils for your wellbeing");
 
@@ -224,7 +224,6 @@
     setText(".products-showcase__head p", "Young Living bundles and aromatic paths selected to support home, body and everyday rituals with simplicity.");
 
 
-    setText(".faq-box-cta h2", "FAQ");
 
     setText("#servizi .eyebrow", "Treatments");
     setText("#servizi .section-title", "A need, not a luxury");
@@ -263,12 +262,19 @@
       <span>It was fear that held me back, not pain.</span>
       <span>I know what it feels like to push your body too hard and how your mind can stay stuck even after the muscle has healed. I've been through both.</span>`);
     setText(".about-story--goal span", "That's why I'm a sports massage therapist today. I listen to what your body is telling you, work on the muscle and help you get moving again without fear.");
-    setText(".story-social span", "Follow me on Instagram");
     setAttr(".about-mini-grid", "aria-label", "Background and skills");
-    setAttr(".story-photo", "alt", "Sara Bordenga giving a back massage");
-    setAttr(".closing-photo", "alt", "Hands working on a client’s back during a massage");
+    setAttr(".story-photo", "alt", "Sara’s hands during a back massage");
     setAttr(".gym-gallery", "aria-label", "Sara in artistic gymnastics");
-    setAttr(".gym-track img", "alt", "Sara Bordenga performing a handstand on the uneven bars in competition");
+    const gymDescriptions = [
+      "Sara Bordenga smiling in her tracksuit",
+      "Sara saluting at the end of a routine",
+      "Sara supporting herself on the uneven bars",
+      "Mid-air above the balance beam",
+      "Sara wearing her medal"
+    ];
+    $$(".gym-gallery img").forEach((image, index) => {
+      image.alt = gymDescriptions[index];
+    });
     setAttr(".gym-controls button:first-child", "aria-label", "Previous photo");
     setAttr(".gym-controls button:last-child", "aria-label", "Next photo");
     const miniCards = ["Competitive gymnastics", "Professional Diploma", "Kinesio taping", "Aromatherapy"];
@@ -571,8 +577,13 @@
       next.disabled = gymTrack.scrollLeft >= end - 1;
     }
     function moveGallery(direction) {
-      const step = gymTrack.firstElementChild.offsetWidth + parseFloat(getComputedStyle(gymTrack).columnGap);
-      gymTrack.scrollBy({ left: direction * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      const start = gymTrack.firstElementChild.offsetLeft;
+      const stops = Array.from(gymTrack.children, image => image.offsetLeft - start);
+      if (direction < 0) stops.reverse();
+      const left = stops.find(stop => direction * (stop - gymTrack.scrollLeft) > 1);
+      if (left !== undefined) {
+        gymTrack.scrollTo({ left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      }
     }
     previous.addEventListener("click", () => moveGallery(-1));
     next.addEventListener("click", () => moveGallery(1));
