@@ -597,19 +597,15 @@ h1, h2, h3, h4 {
   .gym-track { display: grid; grid-template-columns: .6664fr 1.3333fr 1.4897fr .63125fr; }
   .gym-track img { width: 100%; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
+  .gym-track { display: flex; }
   .gym-track img {
     flex: none;
+    width: auto;
     height: min(58vw, 16rem);
     max-width: none;
   }
 }
-.gym-autoplay:not([hidden]) {
-  display: flex;
-  width: fit-content;
-  margin: .75rem auto 0;
-}
-.gym-autoplay[hidden] { display: none; }
 .about-text { min-width: 0; }
 .about { background: var(--cream-soft); }
 .about-grid {
