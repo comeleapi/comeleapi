@@ -71,7 +71,6 @@
 
   const currentLocale = resolveLocale();
   const isEnglish = currentLocale === "en";
-  const instagramUrl = "https://www.instagram.com/comeleapi/";
   const contactEmail = "sara.bordenga@gmail.com";
   const contactPhoneDisplay = "+39 388 163 9306";
   const contactPhoneE164 = "393881639306";
@@ -319,8 +318,7 @@
     setText("#openCookie", "Cookie preferences");
     setHtml(".footer-bottom > span", '© <span id="year"></span> comeleapi. All rights reserved.');
     setText(".btn-webnovis", "WebNovis");
-    setAllAttr('.social-link--instagram', "href", instagramUrl);
-    setAllAttr('.social-link--instagram', "aria-label", "comeleapi on Instagram");
+    setAllAttr('.social-link--instagram', "aria-label", "Sara Bordenga on Instagram");
     setAllAttr('.social-link--whatsapp', "href", whatsAppUrl("Hi Sara, I do (sport) and I have a problem with (area). I would like information about sports massage."));
     setAllAttr('.social-link--whatsapp', "aria-label", "Contact Sara on WhatsApp");
   }
