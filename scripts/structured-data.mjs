@@ -97,12 +97,12 @@ export const SERVICE_DEFINITIONS = [
 // coincidere con quello mostrato in pagina).
 export const FAQ_DEFINITIONS = [
   {
-    q: "Dove svolgi i massaggi a domicilio?",
-    a: "I trattamenti si svolgono esclusivamente a domicilio a Milano, Bresso e in tutta l'area di Milano Nord — Cusano Milanino, Cormano, Cinisello Balsamo, Sesto San Giovanni — e nelle zone limitrofe. Scrivimi la tua zona su WhatsApp e ti confermo la disponibilità."
+    q: "Dove si svolgono i trattamenti?",
+    a: "I trattamenti si svolgono su appuntamento a Milano, Bresso e nell'area di Milano Nord — Cusano Milanino, Cormano, Cinisello Balsamo, Sesto San Giovanni — e nelle zone limitrofe. Scrivimi la tua zona su WhatsApp e ti confermo disponibilità e orari."
   },
   {
-    q: "Come funziona il massaggio a domicilio?",
-    a: "Arrivo da te con lettino, teli e oli professionali: a te basta scegliere un ambiente tranquillo. Concordiamo insieme giorno e orario, poi non resta che rilassarsi."
+    q: "Come funziona il massaggio?",
+    a: "Porto lettino professionale, teli e oli professionali: ti basta un ambiente tranquillo. Concordiamo insieme giorno e orario, poi non resta che rilassarsi."
   },
   {
     q: "Quali tipi di massaggio offri?",
@@ -110,7 +110,7 @@ export const FAQ_DEFINITIONS = [
   },
   {
     q: "Quanto costano i trattamenti?",
-    a: "Massaggio sportivo e decontratturante 90 €, massaggio relax 80 €, massaggio drenante 80 €, trattamento mirato da 30 minuti 50 €, kinesio taping 10 € e massaggio con oli essenziali 120 €. I prezzi sono gli stessi in tutte le zone servite."
+    a: "Massaggio sportivo e decontratturante 90 €, massaggio relax 80 €, massaggio drenante 80 €, trattamento mirato da 30 minuti 50 €, kinesio taping 10 € e massaggio con oli essenziali 120 €. I prezzi sono chiari e uguali per tutti."
   },
   {
     q: "Quanto dura una seduta?",
@@ -132,16 +132,8 @@ export const FAQ_DEFINITIONS = [
     a: "Sono oli essenziali puri e kit selezionati da Young Living, di cui sono rivenditrice indipendente. Puoi acquistarli tramite i link della vetrina o chiedermi un consiglio su misura."
   },
   {
-    q: "comeleapi è un negozio online? Spedite i prodotti?",
-    a: "No, comeleapi non è un e-commerce e non gestisce spedizioni. I kit e gli oli in vetrina si acquistano direttamente sul sito ufficiale Young Living tramite i miei link di rivenditrice indipendente: pagamento e consegna sono gestiti da Young Living."
-  },
-  {
-    q: "Posso ricevere una consulenza personalizzata sugli oli essenziali?",
-    a: "Sì: con la consulenza Signature Blend scegliamo insieme gli oli essenziali più adatti a te, per un percorso di benessere su misura. Si prenota su WhatsApp."
-  },
-  {
     q: "Chi è Sara Bordenga?",
-    a: "Sara è la fondatrice di comeleapi: massaggiatrice sportiva ed ex atleta, affianca ai trattamenti a domicilio la rivendita di oli essenziali Young Living per accompagnarti verso il tuo benessere."
+    a: "Sara è la fondatrice di comeleapi: massaggiatrice sportiva ed ex atleta, affianca ai trattamenti di benessere la rivendita di oli essenziali Young Living per accompagnarti verso il tuo benessere."
   },
   {
     q: "In quali lingue posso comunicare?",
@@ -149,23 +141,23 @@ export const FAQ_DEFINITIONS = [
   }
 ];
 
-// ─── Visibilità sito: sezione Where e FAQ domicilio/zone ─────────────────────
+// ─── Visibilità sito: sezione Where e FAQ su aree/zone ───────────────────────
 // Su richiesta (settembre 2026) la sezione Where (/zone/ e pagine città) e le
-// FAQ che parlano di massaggi a domicilio / zone servite / zone sono NASCOSTE
-// dal sito SENZA eliminare il codice: le definizioni sopra (AREA_DEFINITIONS,
-// FAQ_DEFINITIONS, CITY_CONTENT in site-pages.mjs) restano intatte come unica
-// fonte di verità e possono essere riattivate rimuovendo i filtri qui sotto.
+// FAQ che parlano di aree servite e zone sono NASCOSTE dal sito SENZA
+// eliminare il codice: le definizioni sopra (AREA_DEFINITIONS,
+// FAQ_DEFINITIONS, CITY_CONTENT in site-pages.mjs) restano unica fonte di
+// verità e possono essere riattivate rimuovendo i filtri qui sotto.
 //
 // Domande nascoste dal frontend (confronto esatto sul campo `q`):
-//  - "Dove svolgi i massaggi a domicilio?" → domicilio + zone servite
-//  - "Come funziona il massaggio a domicilio?" → domicilio
-//  - "Quanto costano i trattamenti?" → risposta "in tutte le zone servite"
-//  - "Chi è Sara Bordenga?" → risposta "trattamenti a domicilio"
+//  - "Dove si svolgono i trattamenti?" → zone servite
+//  - "Come funziona il massaggio?" → logistica della seduta
+//  - "Quanto costano i trattamenti?" → listino
+//  - "Chi è Sara Bordenga?" → presentazione
 //  - "Quanto dura una seduta?" → durata dei trattamenti
 //  - "Come posso prenotare un trattamento?" → prenotazioni (ottobre 2026)
 export const HIDDEN_FAQ_QUESTIONS = [
-  "Dove svolgi i massaggi a domicilio?",
-  "Come funziona il massaggio a domicilio?",
+  "Dove si svolgono i trattamenti?",
+  "Come funziona il massaggio?",
   "Quanto costano i trattamenti?",
   "Chi è Sara Bordenga?",
   "Quanto dura una seduta?",
@@ -248,7 +240,7 @@ function identityNodes({ includeServiceCatalog = true, includeBookingChannel = t
       "@type": "Organization",
       name: "comeleapi",
       url: SITE_URL,
-      description: "Progetto di benessere curato da Sara Bordenga, senza studio né sede aperta al pubblico. Massaggi, consulenze e oli essenziali Young Living tramite link di rivendita indipendente, senza vendita o spedizione diretta.",
+      description: "Massaggio sportivo, recupero muscolare e trattamenti di benessere con Sara Bordenga, massaggiatrice sportiva ed ex atleta, senza studio né sede aperta al pubblico. Oli essenziali Young Living tramite link di rivendita indipendente, senza vendita o spedizione diretta.",
       slogan: "Vola verso il tuo benessere",
       logo: ref(`${SITE_URL}#logo`),
       image: ref(`${SITE_URL}#primary-image`),
@@ -365,7 +357,7 @@ export function serviceNodes() {
   const catalog = {
     "@id": SERVICES_ID,
     "@type": "OfferCatalog",
-    name: "Listino dei trattamenti a domicilio comeleapi",
+    name: "Listino dei trattamenti di massaggio comeleapi",
     url: `${SITE_URL}servizi/`,
     numberOfItems: HOME_SERVICES.length,
     itemListElement: HOME_SERVICES.map((service) => ref(serviceOfferId(service.slug)))
@@ -514,10 +506,10 @@ export function buildHomeStructuredData(products, dateModified) {
       {
         "@id": `${SITE_URL}#webpage`,
         "@type": "WebPage",
-        name: "comeleapi — Massaggi, benessere e oli essenziali",
-        alternateName: "comeleapi — Massage, wellbeing & essential oils",
+        name: "comeleapi — Massaggio sportivo e recupero muscolare",
+        alternateName: "comeleapi — Sports massage and muscle recovery",
         url: SITE_URL,
-        description: "Sara Bordenga, ex ginnasta agonista e massaggiatrice sportiva. Scopri la sua storia, i trattamenti, il kinesiotaping e gli oli essenziali di comeleapi.",
+        description: "comeleapi: Sara Bordenga, massaggiatrice sportiva ed ex atleta. Massaggio sportivo, recupero muscolare e trattamenti di benessere su appuntamento.",
         inLanguage: "it-IT",
         // Risolta sull'hash del contenuto in scripts/content-freshness.mjs:
         // stessa data dichiarata in <lastmod> nella sitemap.
@@ -558,10 +550,10 @@ export function buildLinksStructuredData(dateModified) {
       {
         "@id": `${SITE_URL}links/#webpage`,
         "@type": "WebPage",
-        name: "comeleapi — Link utili",
-        alternateName: "comeleapi — Useful links",
+        name: "Sara Bordenga — Massaggiatrice sportiva | Link utili",
+        alternateName: "Sara Bordenga — Sports massage therapist | Useful links",
         url: `${SITE_URL}links/`,
-        description: "Contatta Sara su WhatsApp e scopri i trattamenti, la guida agli oli essenziali e le essenze comeleapi.",
+        description: "Scrivi a Sara su WhatsApp: massaggio sportivo, recupero muscolare e trattamenti di benessere con Sara Bordenga, massaggiatrice sportiva.",
         inLanguage: "it-IT",
         dateModified,
         isPartOf: ref(`${SITE_URL}#website`),

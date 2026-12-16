@@ -43,12 +43,14 @@
   if (resolveLocale() !== "en") return;
 
   document.documentElement.lang = "en";
-  document.title = "comeleapi - Useful links";
-  setAttr('meta[name="description"]', "content", "Message Sara on WhatsApp and explore her treatments, essential oils guide and essences.");
-  setAttr('meta[property="og:title"]', "content", "comeleapi - Useful links");
-  const intro = "As a former professional athlete, I bring my experience to working with your body.";
-  setAttr('meta[property="og:description"]', "content", intro);
-  setAttr('meta[name="twitter:description"]', "content", intro);
+  const englishDescription = "Message Sara on WhatsApp: sports massage, muscle recovery and wellbeing treatments with Sara Bordenga, sports massage therapist.";
+  document.title = "Sara Bordenga - Sports massage therapist | Useful links";
+  setAttr('meta[name="description"]', "content", englishDescription);
+  setAttr('meta[property="og:title"]', "content", "Sara Bordenga - Sports massage therapist | Useful links");
+  setAttr('meta[name="twitter:title"]', "content", "Sara Bordenga - Sports massage therapist | Useful links");
+  setAttr('meta[property="og:description"]', "content", englishDescription);
+  setAttr('meta[name="twitter:description"]', "content", englishDescription);
+  const intro = "Sports massage therapist and former professional athlete: I work with your body using my experience.";
   setAttr(".logo-link", "aria-label", "Go to the official comeleapi website");
   setText(".intro", intro);
   setAttr(".links-list", "aria-label", "Main links");

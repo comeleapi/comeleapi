@@ -31,7 +31,7 @@ import { LASTMOD_PLACEHOLDER } from "./content-freshness.mjs";
 
 // ─── Visibilità sito (settembre 2026, su richiesta): sezione Where nascosta ─
 // HIDE_ZONE_PAGES = true esclude dal sito hub /zone/ e pagine città, link di
-// navigazione, sezione "Dove è disponibile" e FAQ su domicilio/zone servite.
+// navigazione, sezione "Dove è disponibile" e FAQ su zone servite.
 // Il codice resta tutto nel file (funzioni buildZoneHubPage/buildCityPage,
 // CITY_CONTENT, AREA_DEFINITIONS): per riattivare basta impostare false e
 // ripristinare le voci commentate in GENERATED_PAGE_DIRS / SUBPAGE_SITEMAP_ENTRIES
@@ -52,7 +52,7 @@ const PHONE_E164 = "393881639306";
 const OG_IMAGE = `${SITE_URL}assets/img/hero/hero-massaggio-professionale-comeleapi.webp`;
 const OG_IMAGE_WIDTH = 1376;
 const OG_IMAGE_HEIGHT = 768;
-const OG_IMAGE_ALT = "Trattamento professionale con oli da massaggio";
+const OG_IMAGE_ALT = "Sara Bordenga, massaggiatrice sportiva, durante un massaggio";
 
 // Messaggio precompilato dei pulsanti WhatsApp generici (menu, footer) e del
 // massaggio sportivo: chi scrive completa sport e zona del corpo.
@@ -111,20 +111,20 @@ for (const [slug, label] of Object.entries(SERVICE_VISIBLE_PRICES)) {
 // sovrapposizioni tra le pagine e rafforzare i segnali di geolocalizzazione.
 const CITY_CONTENT = {
   bresso: {
-    title: "Massaggi a domicilio a Bresso — la base operativa di comeleapi",
+    title: "Massaggiatrice sportiva a Bresso — la base operativa di comeleapi",
     description:
-      "comeleapi nasce a Bresso: massaggi esclusivamente a domicilio dal centro alle vie lungo il Parco Nord, con la massima flessibilità di date. Prenotazione diretta su WhatsApp.",
-    h2: "Massaggiatrice a domicilio a Bresso: la base operativa",
+      "comeleapi nasce a Bresso: trattamenti di massaggio su appuntamento, dal centro alle vie lungo il Parco Nord. Prenotazione diretta su WhatsApp.",
+    h2: "Massaggiatrice sportiva a Bresso: la base operativa",
     tagline: "La base operativa del servizio",
     sameAs: "https://it.wikipedia.org/wiki/Bresso",
     intro: [
-      "Bresso non è solo una delle zone servite: è la base operativa da cui parte ogni trattamento comeleapi. Per chi abita qui significa tragitti ridotti al minimo e più facilità nel trovare la data giusta.",
-      "Lettino professionale, teli e oli viaggiano con me: tu scegli solo la stanza più tranquilla, che tu sia in centro, verso l'aeroporto o nelle vie affacciate sul Parco Nord Milano."
+      "Bresso è la base operativa da cui parte ogni trattamento comeleapi: per chi abita qui significa più facilità nel trovare la data giusta.",
+      "Lettino professionale, teli e oli professionali inclusi: ti basta un ambiente tranquillo, che tu sia in centro, verso l'aeroporto o nelle vie affacciate sul Parco Nord Milano."
     ],
     local: [
-      "Copertura totale del territorio comunale: centro, zona municipio, quadrante dell'aeroporto e vie residenziali lungo il Parco Nord.",
+      "Disponibilità in tutto il territorio comunale: centro, zona municipio, quadrante dell'aeroporto e vie residenziali lungo il Parco Nord.",
       "Essendo la base del servizio, Bresso è la zona con più margine per appuntamenti ravvicinati o riprogrammati.",
-      "Ideale al rientro da una camminata o una corsa al Parco Nord: il trattamento ti aspetta direttamente a casa."
+      "Ideale al rientro da una camminata o una corsa al Parco Nord: concordiamo insieme giorno e orario."
     ],
     faqLocal: {
       q: "Copri davvero tutta Bresso?",
@@ -132,115 +132,115 @@ const CITY_CONTENT = {
     }
   },
   "cusano-milanino": {
-    title: "Massaggi a domicilio a Cusano Milanino, la città giardino — comeleapi",
+    title: "Massaggiatrice sportiva a Cusano Milanino, la città giardino — comeleapi",
     description:
-      "Massaggio relax, drenante o con oli essenziali tra i viali della città giardino: a Cusano Milanino il trattamento arriva a casa tua, dal Milanino al centro di Cusano.",
-    h2: "Massaggiatrice a domicilio nella città giardino",
+      "Massaggio relax, drenante o con oli essenziali tra i viali della città giardino: a Cusano Milanino i trattamenti su appuntamento, dal Milanino al centro di Cusano.",
+    h2: "Massaggiatrice sportiva nella città giardino",
     tagline: "La città giardino, al confine con Bresso",
     sameAs: "https://it.wikipedia.org/wiki/Cusano_Milanino",
     intro: [
-      "Il Milanino è nato più di un secolo fa come città giardino, progettata attorno al benessere di chi la abita: ricevere un massaggio tra i suoi viali alberati, senza nemmeno uscire di casa, è il modo più naturale di viverla.",
-      "Da Bresso, che confina direttamente con Cusano, raggiungo tutto il comune in pochi minuti: è una delle zone in cui posso offrire la maggiore flessibilità di giorni e orari."
+      "Il Milanino è nato più di un secolo fa come città giardino, progettata attorno al benessere di chi la abita: un massaggio tra i suoi viali alberati è il modo più naturale di viverla.",
+      "Da Bresso, che confina direttamente con Cusano, è una delle zone in cui posso offrire la maggiore flessibilità di giorni e orari."
     ],
     local: [
-      "Servizio attivo su tutto il comune: il quartiere giardino del Milanino, il centro storico di Cusano e le vie verso il Parco Grugnotorto.",
+      "Trattamenti su tutto il comune: il quartiere giardino del Milanino, il centro storico di Cusano e le vie verso il Parco Grugnotorto.",
       "Il confine diretto con la base di Bresso rende semplici anche gli appuntamenti ricorrenti.",
       "La quiete della città giardino è la cornice ideale per il massaggio relax e per il massaggio con oli essenziali Young Living."
     ],
     faqLocal: {
-      q: "Arrivi sia al Milanino sia a Cusano centro?",
-      a: "Sì, copro l'intero comune: il quartiere giardino del Milanino, il centro di Cusano e le zone verso il Parco Grugnotorto. Il confine diretto con Bresso rende semplici anche gli appuntamenti ricorrenti."
+      q: "Ci sono disponibilità sia al Milanino sia a Cusano centro?",
+      a: "Sì, in tutto il comune: il quartiere giardino del Milanino, il centro di Cusano e le zone verso il Parco Grugnotorto. Il confine diretto con Bresso rende semplici anche gli appuntamenti ricorrenti."
     }
   },
   cormano: {
-    title: "Massaggi a domicilio a Cormano, Brusuglio e Ospitaletto — comeleapi",
+    title: "Massaggiatrice sportiva a Cormano, Brusuglio e Ospitaletto — comeleapi",
     description:
-      "Massaggi a domicilio in tutta Cormano, comprese Brusuglio e Ospitaletto: lettino, teli e oli li porto io. A pochi minuti da Bresso, si prenota con un messaggio WhatsApp.",
-    h2: "Massaggiatrice a domicilio a Cormano: un servizio, tre borghi",
+      "Trattamenti di massaggio su appuntamento in tutta Cormano, comprese Brusuglio e Ospitaletto: lettino, teli e oli professionali inclusi. Si prenota con un messaggio WhatsApp.",
+    h2: "Massaggiatrice sportiva a Cormano: un servizio, tre borghi",
     tagline: "Con Brusuglio e Ospitaletto",
     sameAs: "https://it.wikipedia.org/wiki/Cormano",
     intro: [
-      "Cormano è fatta di tre anime — Cormano centro, Brusuglio e Ospitaletto — e il servizio a domicilio le copre tutte, alle stesse condizioni.",
-      "Dalla base di Bresso bastano pochi minuti: per chi passa la giornata tra lavoro e tragitti, il massaggio a casa toglie di mezzo l'ennesimo spostamento."
+      "Cormano è fatta di tre anime — Cormano centro, Brusuglio e Ospitaletto — e i trattamenti sono disponibili in tutte e tre, alle stesse condizioni.",
+      "Dalla base di Bresso bastano pochi minuti: per chi passa la giornata tra lavoro e tragitti, l'appuntamento si costruisce sui propri rientri."
     ],
     local: [
-      "Raggiungo Cormano centro, il borgo di Brusuglio — noto per la villa che fu di Alessandro Manzoni — e Ospitaletto.",
+      "Disponibilità a Cormano centro, nel borgo di Brusuglio — noto per la villa che fu di Alessandro Manzoni — e a Ospitaletto.",
       "Comodo per chi pendola da e per Milano dalla stazione di Cormano-Cusano Milanino: l'appuntamento si costruisce sui tuoi rientri.",
-      "La distanza minima da Bresso lascia buona flessibilità per sedute singole o ricorrenti."
+      "La vicinanza a Bresso lascia buona flessibilità per sedute singole o ricorrenti."
     ],
     faqLocal: {
-      q: "Vieni a domicilio anche a Brusuglio e Ospitaletto?",
-      a: "Sì: le frazioni fanno parte del servizio esattamente come Cormano centro, alle stesse condizioni. Indicami la via nel messaggio e ti confermo la disponibilità."
+      q: "Ci sono disponibilità anche a Brusuglio e Ospitaletto?",
+      a: "Sì: le frazioni fanno parte del servizio esattamente come Cormano centro, alle stesse condizioni. Indicami la zona nel messaggio e ti confermo la disponibilità."
     }
   },
   "cinisello-balsamo": {
-    title: "Massaggi a domicilio a Cinisello Balsamo, anche sportivi — comeleapi",
+    title: "Massaggiatrice sportiva a Cinisello Balsamo: sport e recupero — comeleapi",
     description:
-      "Dopo la palestra o la corsa al Parco Nord, il recupero ti aspetta a casa: massaggi a domicilio in tutta Cinisello Balsamo, dalla Crocetta a Sant'Eusebio. Prenoti su WhatsApp.",
-    h2: "Massaggiatrice a domicilio a Cinisello Balsamo: sport e recupero",
-    tagline: "Sport e recupero, dal Parco Nord a casa",
+      "Dopo la palestra o la corsa al Parco Nord, il recupero continua: massaggio sportivo e trattamenti su appuntamento a Cinisello Balsamo, dalla Crocetta a Sant'Eusebio.",
+    h2: "Massaggiatrice sportiva a Cinisello Balsamo: sport e recupero",
+    tagline: "Sport e recupero, dal Parco Nord a Cinisello",
     sameAs: "https://it.wikipedia.org/wiki/Cinisello_Balsamo",
     intro: [
       "Cinisello Balsamo è la città più grande tra quelle servite e una delle più attive: tra le palestre cittadine e i percorsi del Parco Nord, chi si allena qui non manca di occasioni — né di muscoli da far recuperare.",
-      "Il servizio è esclusivamente a domicilio: arrivo da Bresso con lettino, teli e oli, e il recupero comincia nel tuo salotto, da Balsamo alla Crocetta."
+      "I trattamenti sono su appuntamento, con lettino, teli e oli professionali inclusi: il recupero comincia da Balsamo alla Crocetta."
     ],
     local: [
-      "Copertura completa dei quartieri: Cinisello centro, Balsamo, Crocetta, Sant'Eusebio e le vie intorno a Villa Ghirlanda Silva.",
-      "Il dopo-allenamento è il momento tipico: massaggio sportivo, drenante e applicazione di kinesio taping senza muoverti da casa.",
-      "Bresso è a un confine di distanza: tempi di arrivo contenuti e buona scelta di date."
+      "Disponibilità in tutti i quartieri: Cinisello centro, Balsamo, Crocetta, Sant'Eusebio e le vie intorno a Villa Ghirlanda Silva.",
+      "Il dopo-allenamento è il momento tipico: massaggio sportivo, drenante e applicazione di kinesio taping.",
+      "Bresso è a un confine di distanza: buona scelta di date."
     ],
     faqLocal: {
-      q: "Copri tutti i quartieri di Cinisello Balsamo?",
-      a: "Sì: Cinisello centro, Balsamo, Crocetta, Sant'Eusebio e le vie intorno a Villa Ghirlanda. Dopo la palestra o la corsa al Parco Nord, massaggio sportivo e kinesio taping ti aspettano direttamente a casa."
+      q: "Ci sono disponibilità in tutti i quartieri di Cinisello Balsamo?",
+      a: "Sì: Cinisello centro, Balsamo, Crocetta, Sant'Eusebio e le vie intorno a Villa Ghirlanda. Dopo la palestra o la corsa al Parco Nord, massaggio sportivo e kinesio taping su appuntamento."
     }
   },
   "sesto-san-giovanni": {
-    title: "Massaggi a domicilio a Sesto San Giovanni, sui tuoi orari — comeleapi",
+    title: "Massaggiatrice sportiva a Sesto San Giovanni — comeleapi",
     description:
-      "A Sesto San Giovanni il massaggio arriva a casa, dal Rondò a Cascina Gatti: decontratturante, relax o trattamento mirato da 30 minuti. L'appuntamento si costruisce sui tuoi orari.",
-    h2: "Massaggiatrice a domicilio a Sesto San Giovanni, sui tuoi orari",
+      "A Sesto San Giovanni trattamenti su appuntamento, dal Rondò a Cascina Gatti: decontratturante, relax o trattamento mirato da 30 minuti. L'appuntamento si costruisce sui tuoi orari.",
+    h2: "Massaggiatrice sportiva a Sesto San Giovanni, sui tuoi orari",
     tagline: "Dal Rondò a Cascina Gatti",
     sameAs: "https://it.wikipedia.org/wiki/Sesto_San_Giovanni",
     intro: [
-      "Sesto San Giovanni è una città che non si ferma, tra uffici, la trasformazione delle ex aree Falck e migliaia di persone in movimento ogni giorno lungo la MM1. Il massaggio a domicilio è pensato per chi, a fine giornata, non vuole rimettersi in coda.",
-      "Arrivo io con lettino professionale, teli e oli: dal Rondò a Cascina Gatti, la seduta si svolge nella stanza più tranquilla di casa tua."
+      "Sesto San Giovanni è una città che non si ferma, tra uffici, la trasformazione delle ex aree Falck e migliaia di persone in movimento ogni giorno lungo la MM1. I trattamenti sono pensati per chi, a fine giornata, vuole ritagliarsi un momento di recupero.",
+      "Lettino professionale, teli e oli professionali inclusi: dal Rondò a Cascina Gatti, concordiamo giorno e orario in base ai tuoi impegni."
     ],
     local: [
-      "Servizio attivo in tutti i quartieri: Rondò, Marelli, Rondinella, Cascina Gatti, Pelucca e le zone vicine alle ex aree Falck.",
+      "Disponibilità in tutti i quartieri: Rondò, Marelli, Rondinella, Cascina Gatti, Pelucca e le zone vicine alle ex aree Falck.",
       "Per chi passa molte ore alla scrivania: massaggio decontratturante da 50 minuti o trattamento mirato da 30, concentrato su collo e spalle.",
-      "Da Bresso raggiungo Sesto costeggiando il Parco Nord: distanze contenute e appuntamenti concordati sui tuoi impegni."
+      "Da Bresso si raggiunge Sesto costeggiando il Parco Nord: appuntamenti concordati sui tuoi impegni."
     ],
     faqLocal: {
-      q: "Copri tutti i quartieri di Sesto San Giovanni?",
+      q: "Ci sono disponibilità in tutti i quartieri di Sesto San Giovanni?",
       a: "Sì: Rondò, Marelli, Rondinella, Cascina Gatti, Pelucca e ogni altra via del comune. L'appuntamento si concorda su WhatsApp, costruito sui tuoi orari."
     }
   },
   milano: {
-    title: "Massaggi a domicilio a Milano: Niguarda, Bicocca, Affori e tutta la città — comeleapi",
+    title: "Massaggiatrice sportiva a Milano: Niguarda, Bicocca, Affori e tutta la città — comeleapi",
     description:
-      "Massaggi a domicilio a Milano con Sara Bordenga: servizio attivo in tutta la città, con copertura più rapida nei quartieri nord — Niguarda, Bicocca, Affori e Bruzzano. Prenotazione su WhatsApp.",
-    h2: "Massaggiatrice a domicilio a Milano, dal centro ai quartieri nord",
+      "Massaggio sportivo e trattamenti su appuntamento a Milano con Sara Bordenga, massaggiatrice sportiva: disponibilità in città, con particolare attenzione ai quartieri nord — Niguarda, Bicocca, Affori e Bruzzano.",
+    h2: "Massaggiatrice sportiva a Milano, dal centro ai quartieri nord",
     tagline: "Tutta la città, dai quartieri nord al centro",
     sameAs: "https://it.wikipedia.org/wiki/Milano",
     intro: [
-      "Milano è pienamente tra le zone servite da comeleapi: il servizio è attivo in tutta la città, con copertura più rapida nei quartieri della zona nord — Niguarda, Ca' Granda, Bicocca, Affori e Bruzzano — raggiungibili in pochi minuti dalla base operativa di Bresso.",
-      "Che tu viva in centro, studi o lavori al campus Bicocca o abiti nelle vie di Niguarda e Affori, la sostanza non cambia: il trattamento arriva a casa tua e la città resta fuori dalla porta."
+      "Milano è tra le zone servite da comeleapi: i trattamenti sono disponibili in città, con particolare attenzione ai quartieri nord — Niguarda, Ca' Granda, Bicocca, Affori e Bruzzano.",
+      "Che tu viva in centro, studi o lavori al campus Bicocca o abiti nelle vie di Niguarda e Affori, la sostanza non cambia: concordiamo giorno e orario in base alle tue esigenze."
     ],
     local: [
-      "Copertura più immediata: Niguarda, Ca' Granda, Bicocca — zona università e Hangar — Affori e Bruzzano.",
+      "Particolare attenzione ai quartieri nord: Niguarda, Ca' Granda, Bicocca — zona università e Hangar — Affori e Bruzzano.",
       "Comodo anche per chi abita vicino alle fermate MM3 di Affori e Comasina o alla MM5 tra Bignami e Ponale.",
-      "Per gli altri quartieri di Milano la disponibilità è ampia e viene confermata in base a distanza e trattamento: scrivimi la tua zona su WhatsApp."
+      "Per gli altri quartieri di Milano la disponibilità viene confermata in base a zona e trattamento: scrivimi la tua zona su WhatsApp."
     ],
     faqLocal: {
-      q: "Quali quartieri di Milano copri a domicilio?",
-      a: "Tutta la città è tra le zone servite: la copertura più rapida riguarda i quartieri nord — Niguarda, Ca' Granda, Bicocca, Affori e Bruzzano — mentre per gli altri quartieri confermo la disponibilità su WhatsApp in base a distanza e trattamento."
+      q: "Ci sono disponibilità anche nei quartieri di Milano?",
+      a: "Sì: la disponibilità riguarda tutta la città, con particolare attenzione ai quartieri nord — Niguarda, Ca' Granda, Bicocca, Affori e Bruzzano. Scrivimi su WhatsApp la tua zona e ti confermo disponibilità e orari."
     }
   }
 };
 
 // ─── Contenuti per servizio ─────────────────────────────────────────────────
-// NOTA (settembre 2026): titoli riscritti senza "a domicilio" e zone
-// (originali in git history, es. "Massaggio sportivo a domicilio a Milano e Bresso | comeleapi").
+// NOTA (settembre 2026): titoli riscritti in chiave sportiva e di benessere,
+// senza riferimenti geografici (originali in git history).
 const SERVICE_CONTENT = {
   "massaggio-sportivo": {
     title: "Massaggio sportivo | comeleapi",
@@ -416,7 +416,7 @@ const SERVICE_CONTENT = {
     duration: "seduta completa",
     intro: [
       "Il massaggio con oli essenziali unisce le manualità del massaggio al profumo e alle proprietà degli oli essenziali Young Living, selezionati insieme prima della seduta.",
-      "Un'esperienza sensoriale completa che coinvolge corpo e mente, nel comfort di casa tua."
+      "Un'esperienza sensoriale completa che coinvolge corpo e mente, in un ambiente tranquillo e rilassante."
     ],
     forWho: [
       "Chi ama l'aromaterapia e vuole viverla in un trattamento completo",
@@ -523,7 +523,7 @@ function websiteNode() {
 
 // Identità pubblicata su ogni sottopagina. Prima queste pagine emettevano lo
 // stesso @id della home ma con soli name/url/logo/email/telephone: le pagine
-// costruite per posizionarsi su "massaggio a domicilio <comune>" dichiaravano
+// costruite per posizionarsi su query locali dichiaravano
 // un'attività senza `areaServed`, senza `founder` e senza `sameAs`. Google
 // interpreta i dati strutturati pagina per pagina e non unisce gli @id tra URL
 // diverse, quindi quelle proprietà andavano semplicemente perse.
@@ -547,7 +547,7 @@ function organizationNodes() {
       name: "comeleapi",
       url: SITE_URL,
       description:
-        "Progetto di benessere curato da Sara Bordenga, senza studio né sede aperta al pubblico. Massaggi, consulenze e oli essenziali Young Living tramite link di rivendita indipendente, senza vendita o spedizione diretta.",
+        "Massaggio sportivo, recupero muscolare e trattamenti di benessere con Sara Bordenga, massaggiatrice sportiva ed ex atleta, senza studio né sede aperta al pubblico. Oli essenziali Young Living tramite link di rivendita indipendente, senza vendita o spedizione diretta.",
       slogan: "Vola verso il tuo benessere",
       logo: { "@id": `${SITE_URL}#logo` },
       email: CONTACT_EMAIL,
@@ -705,7 +705,6 @@ ${content}
           <li><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></li>
           <li><a href="tel:+${PHONE_E164}">${PHONE_DISPLAY}</a></li>
           <li>Milano</li>
-          <!-- HIDDEN-FOOTER-DOMICILIO (settembre 2026, codice preservato): <li>domicilio - Milano, Milano Nord, Bresso e dintorni</li> -->
         </ul>
       </div>
       <div class="footer-col">
@@ -785,11 +784,8 @@ export function getLocalZoneFaqs() {
   });
 }
 
-// NOTA (settembre 2026): testi riscritti senza riferimenti al domicilio e alle
-// zone (originali in git history). Originali:
-//   "Arrivo da te con lettino professionale, teli e oli."
-//   "Scegli un ambiente tranquillo della casa, bastano pochi metri quadrati."
-//   "Lavoro solo a domicilio su appuntamento."
+// NOTA (settembre 2026): testi riscritti per descrivere la seduta su
+// appuntamento, senza riferimenti a spostamenti o zone (originali in git history).
 const HOW_IT_WORKS_HTML = `    <section class="section">
       <div class="container">
         <ul class="subpage-list">
@@ -806,18 +802,18 @@ const HOW_IT_WORKS_HTML = `    <section class="section">
 function buildZoneHubPage(v) {
   const pagePath = "/zone/";
   const pageUrl = `${SITE_URL}zone/`;
-  const title = "Il benessere a casa tua — Milano, Milano Nord e dintorni | comeleapi";
+  const title = "Trattamenti di massaggio su appuntamento — Milano e Milano Nord | comeleapi";
   const description =
-    "Trattamenti naturali, massaggi relax, drenanti, decontratturanti in tutta la città di Milano e nell'area di Milano Nord, Bresso, Cusano Milanino, Cormano, Cinisello Balsamo e Sesto San Giovanni.";
+    "Trattamenti naturali, massaggi relax, drenanti, decontratturanti e sportivi a Milano e nell'area di Milano Nord: Bresso, Cusano Milanino, Cormano, Cinisello Balsamo e Sesto San Giovanni.";
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Where", path: pagePath }
   ];
   const content = [
     pageHeadHtml({
-      eyebrow: "Where",
-      h1: "Il benessere a casa tua",
-      lead: "Trattamenti naturali, massaggi relax, drenanti, decontratturanti in tutta la città di Milano e nell'area di Milano Nord, Bresso, Cusano Milanino, Cormano, Cinisello Balsamo e Sesto San Giovanni.",
+      eyebrow: "Trattamenti",
+      h1: "Trattamenti su appuntamento",
+      lead: "Trattamenti naturali, massaggi relax, drenanti, decontratturanti e sportivi a Milano e nell'area di Milano Nord: Bresso, Cusano Milanino, Cormano, Cinisello Balsamo e Sesto San Giovanni.",
       crumbs
     }),
     `    <section class="section">
@@ -828,7 +824,7 @@ ${zoneCardsHtml(v)}
       </div>
     </section>`,
     HOW_IT_WORKS_HTML,
-    ctaSectionHtml("Ciao Sara, vorrei prenotare un massaggio a domicilio nella mia zona.")
+    ctaSectionHtml("Ciao Sara, vorrei prenotare un massaggio su appuntamento nella mia zona.")
   ].join("\n\n");
 
   const structuredData = {
@@ -854,12 +850,12 @@ ${zoneCardsHtml(v)}
       {
         "@id": `${pageUrl}#zone-list`,
         "@type": "ItemList",
-        name: "Zone servite dal servizio di massaggi a domicilio comeleapi",
+        name: "Zone con trattamenti disponibili a cura di comeleapi",
         numberOfItems: AREA_DEFINITIONS.length,
         itemListElement: AREA_DEFINITIONS.map(([slug, name], index) => ({
           "@type": "ListItem",
           position: index + 1,
-          name: `Massaggi a domicilio a ${name}`,
+          name: `Massaggi su appuntamento a ${name}`,
           url: `${SITE_URL}zone/${slug}/`
         }))
       },
@@ -888,7 +884,7 @@ function buildCityPage(v, [slug, name]) {
   const content = [
     pageHeadHtml({
       eyebrow: "Zone servite",
-      h1: `Massaggi a domicilio a ${name}`,
+      h1: `Massaggiatrice sportiva a ${name}`,
       lead: city.intro[0],
       crumbs
     }),
@@ -915,7 +911,7 @@ ${serviceCardsHtml(v)}
       </div>
     </section>`,
     HOW_IT_WORKS_HTML,
-    ctaSectionHtml(`Ciao Sara, vorrei prenotare un massaggio a domicilio a ${name}.`)
+    ctaSectionHtml(`Ciao Sara, vorrei prenotare un massaggio su appuntamento a ${name}.`)
   ].join("\n\n");
 
   const structuredData = {
@@ -960,7 +956,7 @@ ${serviceCardsHtml(v)}
 function buildServicesHubPage(v) {
   const pagePath = "/servizi/";
   const pageUrl = `${SITE_URL}servizi/`;
-  const title = "Trattamenti — Massaggi e oli essenziali | comeleapi";
+  const title = "Trattamenti di massaggio e benessere | comeleapi";
   const description =
     "Tutti i trattamenti comeleapi: massaggio sportivo, decontratturante, relax, drenante, trattamento mirato 30 minuti, kinesio taping e massaggio con oli essenziali.";
   const crumbs = [
@@ -1076,7 +1072,7 @@ function buildServicePage(v, service) {
         <div class="section-head section-head--center">
           <h2 class="section-title">Dove è disponibile</h2>
         </div>
-        <p class="subpage-text">Il trattamento si svolge esclusivamente a domicilio nelle zone di ${zoneLinks}. ${escapeHtml(extra.whereNote)} Scopri tutte le aree nella pagina <a href="/zone/">Where</a>.</p>
+        <p class="subpage-text">Il trattamento è disponibile su appuntamento nelle zone di ${zoneLinks}. ${escapeHtml(extra.whereNote)}</p>
       </div>
     </section>`;
   const content = [
@@ -1405,14 +1401,14 @@ ${legal.body}
 function buildFaqPage(v) {
   const pagePath = "/faq/";
   const pageUrl = `${SITE_URL}faq/`;
-  const title = "Benessere e oli essenziali — FAQ | comeleapi";
+  const title = "Domande frequenti su massaggi e trattamenti | comeleapi";
   const description =
-    "Una coccola solo per te: massaggi relax, drenanti e decontratturanti e oli essenziali Young Living. Qui trovi le risposte alle domande più frequenti su trattamenti, consulenze e prodotti.";
+    "Risposte su massaggio sportivo, recupero muscolare, trattamenti di benessere, prezzi, durata e oli essenziali Young Living. Scopri come prenotare con Sara Bordenga.";
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "FAQ", path: pagePath }
   ];
-  // FAQ domicilio/zone nascoste: FAQ_DEFINITIONS resta intatta, il sito mostra
+  // FAQ su aree/zone nascoste: FAQ_DEFINITIONS resta intatta, il sito mostra
   // solo getVisibleFaqDefinitions() (vedi scripts/structured-data.mjs).
   const visibleFaqs = getVisibleFaqDefinitions();
   const content = [
@@ -1420,7 +1416,7 @@ function buildFaqPage(v) {
       eyebrow: "",
       h1: "Domande frequenti",
       lead:
-        "Una coccola solo per te: massaggi relax, drenanti e decontratturanti e oli essenziali Young Living. Qui trovi le risposte alle domande più frequenti su trattamenti, consulenze e prodotti.",
+        "Risposte su massaggio sportivo, recupero muscolare, trattamenti di benessere, prezzi, durata e oli essenziali Young Living. Scopri come prenotare con Sara Bordenga.",
       crumbs
     }),
     `    <section class="section faq-section" aria-label="Elenco delle domande frequenti">
@@ -1459,7 +1455,7 @@ ${buildFaqHtml(visibleFaqs)}
       faqPageNode(
         pageUrl,
         visibleFaqs,
-        "Domande frequenti su massaggi e oli essenziali — comeleapi"
+        "Domande frequenti su massaggi e trattamenti — comeleapi"
       )
     ]
   };

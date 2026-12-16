@@ -334,7 +334,7 @@ assert(linksDocument.author?.["@id"] === `${SITE_URL}#organization`, "JSON-LD li
 assert(!linksGraph.some((node) => node["@type"] === "BreadcrumbList"), "JSON-LD links: breadcrumb non visibile presente");
 
 // Pagina /faq/: il nodo FAQPage deve coincidere con le FAQ effettivamente
-// visibili (getVisibleFaqDefinitions: FAQ domicilio/zone nascoste dal sito ma
+// visibili (getVisibleFaqDefinitions: FAQ su aree/zone nascoste dal sito ma
 // preservate in FAQ_DEFINITIONS) e con il testo visibile dell'accordion
 // (parità schema/contenuto richiesta da Google).
 const faqHtml = await readFile(path.join(DIST, "faq/index.html"), "utf8");

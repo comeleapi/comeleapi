@@ -53,6 +53,51 @@ function shouldRepairLegacyProductSeed(products) {
   return exactLegacySeed || recoverablePartialRepair;
 }
 
+// Ordine del catalogo prima del riordino di dicembre 2026 (Sport in prima
+// posizione). I database D1 creati con il vecchio seed mantengono questi
+// valori: se nessuno li ha cambiati dal gestionale, vengono riallineati
+// silenziosamente a products.json così la vetrina (e il carosello mobile)
+// apre sempre con Sport come nella griglia desktop.
+const LEGACY_PRODUCT_ORDER = new Map([
+  ["p-collezione-essenziale", 0],
+  ["p-baby-essentials", 1],
+  ["p-sweet-home", 2],
+  ["p-dolce-notte", 3],
+  ["p-gym-rat", 4],
+  ["p-per-lui", 5],
+  ["p-per-lei", 6],
+  ["p-animal-scents", 7],
+  ["p-balance-skin", 8],
+  ["p-bloom-skin", 9],
+  ["p-shine-bright-like-a-diamond", 10],
+  ["p-bye-bye-menopausa", 11]
+]);
+
+function hasLegacyDefaultProductOrder(products) {
+  if (!Array.isArray(products) || products.length !== DEFAULT_PRODUCTS.length) return false;
+  const byId = new Map(products.map((product) => [product.id, product]));
+  const allMatchLegacy = DEFAULT_PRODUCTS.every((product) => {
+    const legacyOrder = LEGACY_PRODUCT_ORDER.get(product.id);
+    const current = byId.get(product.id);
+    return current && legacyOrder !== undefined && Number(current.order) === legacyOrder;
+  });
+  return allMatchLegacy
+    && DEFAULT_PRODUCTS.some((product) => Number(product.order) !== LEGACY_PRODUCT_ORDER.get(product.id));
+}
+
+async function repairLegacyProductOrder(db) {
+  const repairAt = nowIso();
+  await db.batch(DEFAULT_PRODUCTS.map((product) =>
+    db
+      .prepare('UPDATE products SET "order" = ?2, updated_at = ?3 WHERE id = ?1')
+      .bind(product.id, product.order, repairAt)
+  ));
+  const { results } = await db.prepare('SELECT * FROM products ORDER BY "order" ASC').all();
+  const repaired = (results || []).map(productFromRow);
+  console.log(`[products] Ordine legacy riallineato al catalogo corrente (${repaired.length} prodotti).`);
+  return repaired;
+}
+
 function upsertProductStatement(db, product, timestamp) {
   return db
     .prepare(
@@ -130,6 +175,15 @@ export async function loadProducts(env, { allowPublicFallback = false } = {}) {
       return await repairLegacyProductSeed(env.DB, mapped);
     } catch (error) {
       console.error("[products] allineamento automatico fallito:", error.message);
+      if (allowPublicFallback) return jsonClone(DEFAULT_PRODUCTS);
+      throw error;
+    }
+  }
+  if (hasLegacyDefaultProductOrder(mapped)) {
+    try {
+      return await repairLegacyProductOrder(env.DB);
+    } catch (error) {
+      console.error("[products] riordino automatico fallito:", error.message);
       if (allowPublicFallback) return jsonClone(DEFAULT_PRODUCTS);
       throw error;
     }

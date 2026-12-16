@@ -184,10 +184,13 @@
 
   function applyEnglishLocale() {
     document.documentElement.lang = "en";
-    document.title = "comeleapi - Wellbeing, Massage & Personal Care";
-    setAttr('meta[name="description"]', "content", "comeleapi is Sara's wellbeing and massage project: treatments, tailored wellness paths and essential oils for daily balance.");
-    setAttr('meta[property="og:title"]', "content", "comeleapi - Wellbeing & Massage");
-    setAttr('meta[property="og:description"]', "content", "A wellbeing project curated by Sara: essential oils and tailored treatments for daily balance.");
+    const englishDescription = "comeleapi: Sara Bordenga, sports massage therapist and former athlete. Sports massage, muscle recovery and wellbeing treatments by appointment.";
+    document.title = "comeleapi - Sports massage and muscle recovery";
+    setAttr('meta[name="description"]', "content", englishDescription);
+    setAttr('meta[property="og:title"]', "content", "comeleapi - Sports massage and muscle recovery");
+    setAttr('meta[property="og:description"]', "content", englishDescription);
+    setAttr('meta[name="twitter:title"]', "content", "comeleapi - Sports massage and muscle recovery");
+    setAttr('meta[name="twitter:description"]', "content", englishDescription);
 
     setAllAttr(".brand", "aria-label", "comeleapi - home");
     setAttr("#mainNav", "aria-label", "Main navigation");
@@ -204,7 +207,7 @@
 
     setAttr(".hero-frame img", "alt", "Sara Bordenga giving a back massage");
     setHtml(".hero-title", "“Float like a butterfly,<br> sting like a bee”");
-    setText(".hero-subtitle", "Massage and essential oils for your wellbeing");
+    setText(".hero-subtitle", "Sports massage and muscle recovery for your wellbeing");
 
     setText("#prodotti .eyebrow", "ESSENTIAL OILS");
     setText("#prodotti .section-title", "Pure essences, authentic wellbeing");
@@ -557,9 +560,19 @@
       updateControls();
     });
 
-    const state = { refresh, goTo };
+    const state = {
+      refresh,
+      goTo,
+      reset() {
+        currentIndex = 0;
+        if (mobileCarouselMedia.matches) track.scrollLeft = 0;
+        pauseUntil = Math.max(pauseUntil, Date.now() + 8000);
+        updateControls();
+      }
+    };
     mobileCarouselStates.set(track, state);
     refresh();
+    state.reset();
     return state;
   }
 
@@ -777,11 +790,12 @@
         }, { once: true });
       });
       grid.classList.remove("is-loading");
-      setupMobileCarousel(grid, {
+      const productCarousel = setupMobileCarousel(grid, {
         label: isEnglish ? "Essential oil kits" : "Kit di oli essenziali",
         itemSelector: ".product-card",
         autoplay: true
       });
+      productCarousel?.reset();
 
       // riattiva reveal per le nuove card
       $$(".product-card.reveal", grid).forEach((el) => {
