@@ -1419,12 +1419,12 @@ a.community-box-cta:hover .faq-box-link::after {
 .aroma-card .btn {
   align-self: center;
   justify-self: end;
-  min-width: min(100%, 250px);
+  width: 260px;
   white-space: nowrap;
 }
 .aroma-feature .btn {
   justify-self: end;
-  min-width: min(100%, 250px);
+  width: 260px;
   white-space: nowrap;
 }
 .btn em {
