@@ -275,8 +275,7 @@
     $$(".gym-gallery img").forEach((image, index) => {
       image.alt = gymDescriptions[index];
     });
-    setAttr(".gym-controls button:first-child", "aria-label", "Previous photo");
-    setAttr(".gym-controls button:last-child", "aria-label", "Next photo");
+    setAttr("#gymTrack", "aria-label", "Competition photos, scroll to explore");
     const miniCards = ["Competitive gymnastics", "Professional Diploma", "Kinesio taping", "Aromatherapy"];
     $$(".about-mini-card p").forEach((el, index) => {
       if (miniCards[index]) el.innerHTML = trustedHtml(`<b>${miniCards[index]}</b>`);
@@ -567,29 +566,105 @@
   }
 
   const gymTrack = $("#gymTrack");
-  if (gymTrack && gymTrack.children.length > 1) {
-    const controls = $(".gym-controls");
-    const [previous, next] = controls.querySelectorAll("button");
-    function refreshGallery() {
-      const end = gymTrack.scrollWidth - gymTrack.clientWidth;
-      controls.hidden = end <= 1;
-      previous.disabled = gymTrack.scrollLeft <= 1;
-      next.disabled = gymTrack.scrollLeft >= end - 1;
+  if (gymTrack) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let galleryTimer;
+
+    function stopGallery() {
+      clearInterval(galleryTimer);
     }
-    function moveGallery(direction) {
+
+    function galleryStops() {
       const start = gymTrack.firstElementChild.offsetLeft;
-      const stops = Array.from(gymTrack.children, image => image.offsetLeft - start);
-      if (direction < 0) stops.reverse();
-      const left = stops.find(stop => direction * (stop - gymTrack.scrollLeft) > 1);
-      if (left !== undefined) {
-        gymTrack.scrollTo({ left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      const end = gymTrack.scrollWidth - gymTrack.clientWidth;
+      return Array.from(gymTrack.children, image => Math.min(image.offsetLeft - start, end));
+    }
+
+    function scrollGallery(left) {
+      gymTrack.scrollTo({ left, behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+
+    function advanceGallery() {
+      if (reducedMotion.matches || document.hidden) return;
+      const stops = galleryStops();
+      if (stops.at(-1) <= 1) return;
+      const next = stops.find(stop => stop > gymTrack.scrollLeft + 1);
+      scrollGallery(next ?? 0);
+    }
+
+    gymTrack.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const stops = galleryStops();
+      if (stops.at(-1) <= 1) return;
+      event.preventDefault();
+      const left = gymTrack.scrollLeft;
+      const target = event.key === "ArrowRight"
+        ? stops.find(stop => stop > left + 1)
+        : stops.findLast(stop => stop < left - 1);
+      if (target !== undefined) scrollGallery(target);
+    });
+    const touchGallery = matchMedia("(max-width: 760px) and (hover: none) and (pointer: coarse)");
+    const autoplayToggle = $("#gymAutoplay");
+    let galleryVisible = false;
+    let hovering = false;
+    let touching = false;
+    let paused = false;
+
+    function updateGalleryPlayback() {
+      stopGallery();
+      const autoplayAvailable = touchGallery.matches && !reducedMotion.matches
+        && gymTrack.scrollWidth > gymTrack.clientWidth + 1;
+      autoplayToggle.hidden = !autoplayAvailable;
+      if (reducedMotion.matches || document.hidden || !galleryVisible) return;
+
+      if (autoplayAvailable && !paused && !touching) {
+        galleryTimer = setInterval(advanceGallery, 4500);
+      } else if (!touchGallery.matches && hovering && !gymTrack.matches(":focus-within")) {
+        galleryTimer = setInterval(advanceGallery, 2200);
       }
     }
-    previous.addEventListener("click", () => moveGallery(-1));
-    next.addEventListener("click", () => moveGallery(1));
-    gymTrack.addEventListener("scroll", refreshGallery, { passive: true });
-    new ResizeObserver(refreshGallery).observe(gymTrack);
-    refreshGallery();
+
+    autoplayToggle.addEventListener("click", () => {
+      paused = !paused;
+      autoplayToggle.textContent = isEnglish
+        ? (paused ? "Play slideshow" : "Pause slideshow")
+        : (paused ? "Avvia scorrimento" : "Metti in pausa");
+      updateGalleryPlayback();
+    });
+
+    gymTrack.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      hovering = true;
+      updateGalleryPlayback();
+    });
+    gymTrack.addEventListener("pointerleave", () => {
+      hovering = false;
+      if (!touchGallery.matches) updateGalleryPlayback();
+    });
+    gymTrack.addEventListener("touchstart", () => {
+      touching = true;
+      updateGalleryPlayback();
+    }, { passive: true });
+    function resumeAfterSwipe(event) {
+      if (event.touches.length) return;
+      touching = false;
+      updateGalleryPlayback();
+    }
+    gymTrack.addEventListener("touchend", resumeAfterSwipe, { passive: true });
+    gymTrack.addEventListener("touchcancel", resumeAfterSwipe, { passive: true });
+    gymTrack.addEventListener("focusin", () => {
+      if (!touchGallery.matches) stopGallery();
+    });
+    gymTrack.addEventListener("wheel", stopGallery, { passive: true });
+    reducedMotion.addEventListener("change", updateGalleryPlayback);
+    touchGallery.addEventListener("change", updateGalleryPlayback);
+    document.addEventListener("visibilitychange", updateGalleryPlayback);
+    new ResizeObserver(updateGalleryPlayback).observe(gymTrack);
+    new IntersectionObserver(([entry]) => {
+      galleryVisible = entry.intersectionRatio >= .6;
+      updateGalleryPlayback();
+    }, { threshold: .6 }).observe(gymTrack);
+    if (isEnglish) autoplayToggle.textContent = "Pause slideshow";
   }
 
   setupMobileCarousel($("#servizi .services-grid"), {

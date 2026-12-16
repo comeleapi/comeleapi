@@ -457,17 +457,23 @@ h1, h2, h3, h4 {
 .hero-frame img {
   display: block;
   margin-left: auto;
-  width: 58%;
+  width: auto;
+  max-width: 70%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 24%;
-  mask-image: linear-gradient(to right, transparent, black 32%);
+  object-fit: contain;
+  object-position: right center;
+  mask-image: linear-gradient(to right, transparent, black 24%);
 }
 @media (max-aspect-ratio: 1/1) {
   .hero-frame img {
-    width: 100%;
-    mask-image: none;
-    object-position: center 20%;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-position: right top;
+    mask-image: linear-gradient(to right, transparent, black 23%),
+      linear-gradient(to bottom, black 74%, transparent);
+    mask-composite: intersect;
   }
 }
 .hero-overlay {
@@ -563,11 +569,8 @@ h1, h2, h3, h4 {
   border-radius: var(--r-lg);
 }
 .story-photo {
-  width: min(100%, 42rem);
+  width: min(100%, 28rem);
   margin-bottom: clamp(2rem, 5vw, 4rem);
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: center 36%;
 }
 .story-social { margin: 2rem auto; text-align: center; }
 .story-social a { min-width: 170px; background: var(--terra-deep); }
@@ -599,12 +602,12 @@ h1, h2, h3, h4 {
     max-width: none;
   }
 }
-.gym-controls:not([hidden]) {
+.gym-autoplay:not([hidden]) {
   display: flex;
-  justify-content: center;
-  gap: .75rem;
-  margin-top: 1rem;
+  width: fit-content;
+  margin: .75rem auto 0;
 }
+.gym-autoplay[hidden] { display: none; }
 .about-text { min-width: 0; }
 .about { background: var(--cream-soft); }
 .about-grid {
@@ -1790,7 +1793,7 @@ a.community-box-cta:hover .faq-box-link::after {
     --hero-header-clearance: 3rem;
     min-height: calc(clamp(480px, 76svh, 690px) - var(--hero-header-clearance));
   }
-  .hero-frame img { object-position: center top; }
+  .hero-frame img { mask-image: linear-gradient(to bottom, black 74%, transparent); }
   .hero-frame::after {
     background: linear-gradient(0deg, rgba(27, 19, 23, .89), rgba(27, 19, 23, .58) 19%, transparent 45%);
   }

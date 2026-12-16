@@ -17,24 +17,24 @@
   <meta property="og:url" content="https://comeleapi.it/" />
   <meta property="og:site_name" content="comeleapi" />
   <meta property="og:locale" content="it_IT" />
-  <meta property="og:image" content="https://comeleapi.it/assets/img/hero/sara-studio.webp" />
-  <meta property="og:image:width" content="710" />
-  <meta property="og:image:height" content="1066" />
+  <meta property="og:image" content="https://comeleapi.it/assets/img/hero/hero-massaggio-studio-sara.webp" />
+  <meta property="og:image:width" content="825" />
+  <meta property="og:image:height" content="1024" />
   <meta property="og:image:type" content="image/webp" />
   <meta property="og:image:alt" content="Sara Bordenga durante un massaggio alla schiena" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="comeleapi — Massaggi, benessere e oli essenziali" />
   <meta name="twitter:description" content="Sara Bordenga, ex ginnasta agonista e massaggiatrice sportiva. Scopri la sua storia, i trattamenti, il kinesiotaping e gli oli essenziali di comeleapi." />
-  <meta name="twitter:image" content="https://comeleapi.it/assets/img/hero/sara-studio.webp" />
+  <meta name="twitter:image" content="https://comeleapi.it/assets/img/hero/hero-massaggio-studio-sara.webp" />
   <meta name="twitter:image:alt" content="Sara Bordenga durante un massaggio alla schiena" />
 
   <!-- Hint di caricamento PRIMA del blocco JSON-LD (~37 KB): il preload scanner
        incontra l'immagine LCP e il CSS all'inizio dello stream invece che dopo
        i dati strutturati, che non hanno alcun vincolo di ordine nel <head>. -->
-  <link rel="preload" as="image" href="assets/img/hero/sara-studio.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero/hero-massaggio-studio-sara.webp?v=20261214-final" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/mulish-variable-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-variable-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261214-galleria" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261216-galleria-auto" />
 
   <script id="structuredData" type="application/ld+json">
 {
@@ -123,10 +123,10 @@
     {
       "@id": "https://comeleapi.it/#primary-image",
       "@type": "ImageObject",
-      "url": "https://comeleapi.it/assets/img/hero/sara-studio.webp",
-      "contentUrl": "https://comeleapi.it/assets/img/hero/sara-studio.webp",
-      "width": 710,
-      "height": 1066,
+      "url": "https://comeleapi.it/assets/img/hero/hero-massaggio-studio-sara.webp",
+      "contentUrl": "https://comeleapi.it/assets/img/hero/hero-massaggio-studio-sara.webp",
+      "width": 825,
+      "height": 1024,
       "caption": "Sara Bordenga durante un massaggio alla schiena"
     },
     {
@@ -1185,7 +1185,7 @@
   <main id="top">
     <section class="hero">
       <div class="hero-frame">
-        <img src="assets/img/hero/sara-studio.webp" width="710" height="1066" alt="Sara Bordenga durante un massaggio alla schiena" fetchpriority="high" />
+        <img src="assets/img/hero/hero-massaggio-studio-sara.webp?v=20261214-final" width="825" height="1024" alt="Sara Bordenga durante un massaggio alla schiena" fetchpriority="high" />
         <div class="hero-overlay">
           <h1 class="hero-title">«Vola come una farfalla,<br /> pungi come un’ape»</h1>
           <p class="hero-attribution">Muhammad Ali</p>
@@ -1229,7 +1229,7 @@
         </div>
 
         <div class="about-text">
-          <img class="story-photo" src="assets/img/hero/sara-mani.webp" width="1066" height="1600" alt="Le mani di Sara durante un massaggio alla schiena" loading="lazy" decoding="async" />
+          <img class="story-photo" src="assets/img/hero/sara-massaggio.webp" width="710" height="1066" alt="Sara Bordenga durante un massaggio alla schiena" loading="lazy" decoding="async" />
           <span class="eyebrow reveal">La mia storia</span>
           <h2 class="section-title reveal" data-delay="1">Sara Bordenga</h2>
           <p class="about-quote about-copy-lines reveal" data-delay="1">
@@ -1283,16 +1283,13 @@
           </div>
           <div class="gym-gallery" role="region" aria-label="Sara nella ginnastica artistica">
             <img src="assets/img/hero/sara-gara.webp" width="480" height="720" alt="Sara Bordenga sorridente in tuta da gara" loading="lazy" decoding="async" />
-            <div class="gym-track" id="gymTrack">
+            <div class="gym-track" id="gymTrack" role="group" aria-label="Foto di gara, scorri per esplorarle" tabindex="0">
               <img src="assets/img/hero/sara-saluto.webp" width="907" height="1361" alt="Il saluto di Sara alla fine di un esercizio" loading="lazy" decoding="async" />
               <img src="assets/img/hero/sara-parallele.webp" width="1280" height="960" alt="Sara in appoggio sulle parallele asimmetriche" loading="lazy" decoding="async" />
               <img src="assets/img/hero/sara-volo.webp" width="1448" height="972" alt="Fase di volo sopra la trave" loading="lazy" decoding="async" />
               <img src="assets/img/hero/sara-medaglia.webp" width="303" height="480" alt="Sara con la medaglia al collo" loading="lazy" decoding="async" />
             </div>
-            <div class="gym-controls" hidden>
-              <button type="button" class="btn btn--ghost btn--sm" aria-controls="gymTrack" aria-label="Foto precedente">←</button>
-              <button type="button" class="btn btn--ghost btn--sm" aria-controls="gymTrack" aria-label="Foto successiva">→</button>
-            </div>
+            <button type="button" class="btn btn--ghost btn--sm gym-autoplay" id="gymAutoplay" aria-controls="gymTrack" hidden>Metti in pausa</button>
           </div>
         </div>
       </div>
@@ -1658,6 +1655,6 @@
   <script src="assets/js/analytics.js?v=20260722-analytics" defer></script>
   <script src="assets/js/config.js?v=20260722-fix-visual" defer></script>
   <script src="assets/js/data.js?v=20260722-fix-visual" defer></script>
-  <script src="assets/js/app.js?v=20261214-galleria" defer></script>
+  <script src="assets/js/app.js?v=20261216-galleria-auto" defer></script>
 </body>
 </html>

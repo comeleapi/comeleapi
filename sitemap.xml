@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://comeleapi.it/</loc>
-    <lastmod>2026-12-14T13:34:01+01:00</lastmod>
+    <lastmod>2026-12-16T11:30:35+01:00</lastmod>
     <image:image>
-      <image:loc>https://comeleapi.it/assets/img/hero/sara-studio.webp</image:loc>
+      <image:loc>https://comeleapi.it/assets/img/hero/hero-massaggio-studio-sara.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://comeleapi.it/assets/img/hero/sara-mani.webp</image:loc>
+      <image:loc>https://comeleapi.it/assets/img/hero/sara-massaggio.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://comeleapi.it/assets/img/hero/sara-gara.webp</image:loc>

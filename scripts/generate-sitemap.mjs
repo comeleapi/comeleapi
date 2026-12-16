@@ -82,8 +82,8 @@ export async function collectSitemapImages(root) {
   // Solo immagini realmente renderizzate: `hero-massage-sara.jpg` è dentro un
   // blocco `.client-hidden` (display:none) e resta quindi fuori.
   const homeImages = [
-    { loc: absoluteAssetUrl("assets/img/hero/sara-studio.webp") },
-    { loc: absoluteAssetUrl("assets/img/hero/sara-mani.webp") },
+    { loc: absoluteAssetUrl("assets/img/hero/hero-massaggio-studio-sara.webp") },
+    { loc: absoluteAssetUrl("assets/img/hero/sara-massaggio.webp") },
     { loc: absoluteAssetUrl("assets/img/hero/sara-gara.webp") },
     { loc: absoluteAssetUrl("assets/img/hero/sara-saluto.webp") },
     { loc: absoluteAssetUrl("assets/img/hero/sara-parallele.webp") },

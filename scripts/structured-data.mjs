@@ -221,10 +221,10 @@ function identityNodes({ includeServiceCatalog = true, includeBookingChannel = t
     {
       "@id": `${SITE_URL}#primary-image`,
       "@type": "ImageObject",
-      url: `${SITE_URL}assets/img/hero/sara-studio.webp`,
-      contentUrl: `${SITE_URL}assets/img/hero/sara-studio.webp`,
-      width: 710,
-      height: 1066,
+      url: `${SITE_URL}assets/img/hero/hero-massaggio-studio-sara.webp`,
+      contentUrl: `${SITE_URL}assets/img/hero/hero-massaggio-studio-sara.webp`,
+      width: 825,
+      height: 1024,
       caption: "Sara Bordenga durante un massaggio alla schiena"
     },
     {
@@ -288,7 +288,7 @@ function identityNodes({ includeServiceCatalog = true, includeBookingChannel = t
       name: "Sara Bordenga",
       url: `${SITE_URL}#chi-sono`,
       jobTitle: "Massaggiatrice sportiva",
-      image: SITE_URL + "assets/img/hero/sara-studio.webp",
+      image: SITE_URL + "assets/img/hero/hero-massaggio-studio-sara.webp",
       sameAs: ["https://www.instagram.com/sarabordenga/"],
       description: "Sara Bordenga ha praticato ginnastica artistica agonistica per più di 15 anni. È massaggiatrice sportiva, fondatrice di comeleapi e rivenditrice indipendente di prodotti Young Living.",
       email: "sara.bordenga@gmail.com",

@@ -150,7 +150,7 @@ for (const imageLoc of imageLocs) {
   assert(!imageLoc.includes("?"), `sitemap.xml: image non deve avere query string: ${imageLoc}`);
 }
 assert(
-  imageLocs.includes(`${SITE_ORIGIN}/assets/img/hero/sara-studio.webp`),
+  imageLocs.includes(`${SITE_ORIGIN}/assets/img/hero/hero-massaggio-studio-sara.webp`),
   "sitemap.xml: hero image mancante"
 );
 assert(
@@ -345,7 +345,7 @@ function patternMatches(pattern, pathname) {
 const headerRules = parseHeaderRules(headersConfig);
 const cacheProbePaths = [
   "/assets/pdf/mini-guida-oli-comeleapi.pdf",
-  "/assets/img/hero/sara-studio.webp",
+  "/assets/img/hero/hero-massaggio-studio-sara.webp",
   "/assets/img/signatures/sara-bordenga-signature.webp",
   "/assets/img/logo-comeleapi-1024.png",
   "/assets/img/logo-comeleapi-256.webp",
