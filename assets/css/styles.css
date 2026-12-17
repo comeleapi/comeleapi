@@ -638,6 +638,7 @@ h1, h2, h3, h4 {
 .about-text p + p { margin-top: 1rem; }
 .about-story-deck { margin-top: 1rem; }
 .about-story-deck p:first-child { margin-top: 0; }
+.about-story--intro span { display: inline; }
 .about-mini-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
